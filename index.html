@@ -1614,7 +1614,7 @@ function list(){document.querySelectorAll('#aday button').forEach(b=>b.classList
 function fitV(){const e=[...$('dv').querySelectorAll('.vzk')].find(x=>x.style.display!=='none');if(!e)return;e.style.zoom='';const w=e.offsetWidth,z=Math.min(1.25,(Math.min(innerWidth,document.documentElement.clientWidth,screen.width||9999)-16)/w);e.style.zoom=z.toFixed(3)}
 function show(){$('dv').querySelectorAll('.vzk').forEach(e=>e.style.display=e.dataset.p===part?'':'none');document.querySelectorAll('#apart button').forEach(b=>b.classList.toggle('on',b.dataset.p===part));fitV()}
 function open(k){cur=k;if(day.value!==D){day.value=D;day.onchange()}sel.value=k;sel.onchange();$('dv').innerHTML='';[...out.querySelectorAll('.vzk')].forEach(e=>$('dv').appendChild(e));const ps=[...$('dv').querySelectorAll('.vzk')].map(e=>e.dataset.p);
- $('apart').style.display=ps.length>1?'':'none';document.querySelector('.swh').style.display=ps.length>1?'':'none';part=ps.includes(part)?part:'R';if(ps.length>1){const h=new Date().getHours();part=h>=13?'O':'R'}
+ $('apart').style.display=ps.length>1?'':'none';document.querySelector('.swh').style.display=ps.length>1?'':'none';part='R'
  const z=KD[D==='1'?'SN':'PD'][k];$('att').innerHTML=`Kurz ${k}${z.d?' · D':''}<small>${z.t?'Trolejbus':'Autobus'} · linky ${z.l.join(', ')} · ${D==='1'?'víkend a svátek':'pracovní den'}</small>`;
  $('apdf').href='pdf/'+(D==='1'?'vikend':'pracovni')+'/'+String(k).padStart(4,'0')+'.pdf';$('afav').textContent=FAV.includes(D+':'+k)?'★':'☆';$('afav').classList.toggle('on',FAV.includes(D+':'+k));$('ap').classList.add('d');scrollTo(0,0);show();history.pushState({k},'')}
 function back(){$('ap').classList.remove('d');list()}
