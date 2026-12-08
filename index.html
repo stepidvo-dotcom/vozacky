@@ -827,6 +827,14 @@ html.vzkp.qfo,html.vzkp.qfo body{overflow:hidden!important;height:100%!important
 #qfull .fw{padding:8px;display:inline-block}
 #qfull .fw .vzk{display:block!important;margin:0!important}
 </style>
+<style>
+.qzg{display:flex;gap:8px;padding:10px 0 4px;flex-wrap:wrap}
+.qzg button{flex:1 1 140px;min-width:0;text-align:left;border:2px solid #dde2ea;background:#f5f7fa;border-radius:12px;padding:8px 10px;color:#1c2333;font-size:14px}
+.qzg button b{display:block;font-size:13px;color:#1f2d55}
+.qzg button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qzg button.on{border-color:#1f2d55;background:#ffd400}
+.qzdst{font-size:13px;color:#5b6474;padding:6px 0 8px;border-bottom:1px solid #e6e9ef}
+</style>
 </head>
 <body><div id="vzkpage"><div class="bar"><label>Den <select id="vzkday"><option value="0">Pracovní den</option><option value="1">Víkend / svátek</option></select></label><label>Kurz <select id="vzksel"></select></label><button id="vzkpr">Tisk (oboustranně)</button><span style="font:13px Arial;opacity:.8">1. strana ranní (R), 2. strana odpolední (O)</span></div><div id="vzkout"></div></div>
 <nav class="tabs" role="tablist" aria-label="Zobrazení">
@@ -1836,13 +1844,17 @@ const tt2=m=>{m=Math.round(m)%1440;return Math.floor(m/60)+'.'+String(m%60).padS
 const TRC={};function tripsAll(dd){if(TRC[dd])return TRC[dd];const sw=window.__WE;window.__WE=dd==='1';const R={};for(const k of Object.keys(curShifts()))R[k]=shiftTrips(k);window.__WE=sw;return TRC[dd]=R}
 const todayD=()=>autoD(iso(new Date()));
 /* zastávky */
-let ZD='t',ZS='';const ZI={};
-function zidx(dd){if(ZI[dd])return ZI[dd];const A=tripsAll(dd);const I={};for(const[k,ts]of Object.entries(A))for(const t of ts){if(t.kind)continue;for(let i=0;i<t.stops.length-1;i++){const s=t.stops[i];(I[s]=I[s]||[]).push({t:t.tmin[i],k,l:String(t.line),dst:t.stops.at(-1),tr:(KD[dd==='1'?'SN':'PD'][k]||{}).t})}}for(const s in I)I[s].sort((a,b)=>a.t-b.t);return ZI[dd]=I}
+let ZD='t',ZS='',ZG=0;const ZI={};
+function zidx(dd){if(ZI[dd])return ZI[dd];const A=tripsAll(dd);const I={};for(const[k,ts]of Object.entries(A))for(const t of ts){if(t.kind)continue;for(let i=0;i<t.stops.length-1;i++){const s=t.stops[i];(I[s]=I[s]||[]).push({t:t.tmin[i],k,l:String(t.line),dst:t.stops.at(-1),p:i>0?t.stops[i-1]:'',n:t.stops[i+1],tr:(KD[dd==='1'?'SN':'PD'][k]||{}).t})}}for(const s in I)I[s].sort((a,b)=>a.t-b.t);return ZI[dd]=I}
 function zrender(){const dd=ZD==='t'?todayD():ZD;document.querySelectorAll('#zday button').forEach(b=>b.classList.toggle('on',b.dataset.d===ZD));const I=zidx(dd);const q=$('zq').value.trim().toLowerCase();
- if(!ZS||q){const ns=Object.keys(I).filter(s=>!q||s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q.normalize('NFD').replace(/[̀-ͯ]/g,''))).sort((a,b)=>a.localeCompare(b,'cs'));$('zpg').innerHTML=`<div class="qcard qsug">${ns.slice(0,60).map(s=>`<button data-s="${s.replace(/"/g,'&quot;')}">${s}</button>`).join('')||'<div class="empty">Nic nenalezeno</div>'}</div>`;$('zpg').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ZS=b.dataset.s;$('zq').value='';zrender()});return}
- const L=I[ZS]||[];const nm=nowMin();const live=ZD==='t';let first=live?L.findIndex(x=>x.t%1440>=nm-1||x.t>=1440):0;if(first<0)first=L.length;
- $('zpg').innerHTML=`<div class="qcard"><div class="qstp">${ZS}<small>${L.length} odjezdů · ${dd==='1'?'víkend a svátek':'pracovní den'}</small></div>${L.map((x,i)=>`<div class="qdep ${live&&i<first?'qpast':''}" data-k="${x.k}"><div class="qt">${tt2(x.t)}</div><div class="qln ${x.tr?'':'A'}">${x.l}</div><div class="qdst">${x.dst}</div><div class="qkz">${x.k}</div></div>`).join('')}</div>`;
- $('zpg').querySelectorAll('.qdep').forEach(e=>e.onclick=()=>{RET2='z';D=dd;open(e.dataset.k)});if(live){const el=$('zpg').querySelectorAll('.qdep')[Math.max(0,first-1)];if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),50)}}
+ if(!ZS||q){const ns=Object.keys(I).filter(s=>!q||s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q.normalize('NFD').replace(/[̀-ͯ]/g,''))).sort((a,b)=>a.localeCompare(b,'cs'));$('zpg').innerHTML=`<div class="qcard qsug">${ns.slice(0,60).map(s=>`<button data-s="${s.replace(/"/g,'&quot;')}">${s}</button>`).join('')||'<div class="empty">Nic nenalezeno</div>'}</div>`;$('zpg').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ZS=b.dataset.s;ZG=0;$('zq').value='';zrender()});return}
+ const LA=I[ZS]||[];const UF={};const fd=x=>{while(UF[x]&&UF[x]!==x)x=UF[x];return x};const un=(a,b)=>{a=fd(a);b=fd(b);if(a!==b)UF[a]=b};LA.forEach(x=>{UF['n'+x.n]=UF['n'+x.n]||'n'+x.n;if(x.p){UF['p'+x.p]=UF['p'+x.p]||'p'+x.p;un('n'+x.n,'p'+x.p)}});
+ const GM={};LA.forEach(x=>{const g=fd('n'+x.n);(GM[g]=GM[g]||[]).push(x)});const GS=Object.values(GM).sort((a,b)=>b.length-a.length);if(ZG>=GS.length)ZG=0;
+ const top=(arr,f,n)=>{const c={};arr.forEach(x=>c[f(x)]=(c[f(x)]||0)+1);return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,n)};
+ const glab=G=>'→ '+top(G,x=>x.n,2).join(' / ');
+ const L=GS.length?GS[ZG]:[];const nm=nowMin();const live=ZD==='t';let first=live?L.findIndex(x=>x.t%1440>=nm-1||x.t>=1440):0;if(first<0)first=L.length;
+ $('zpg').innerHTML=`<div class="qcard"><div class="qstp">${ZS}<small>${L.length} odjezdů · ${dd==='1'?'víkend a svátek':'pracovní den'}</small></div>${GS.length>1?`<div class="qzg">${GS.map((G,i)=>`<button data-g="${i}" class="${i===ZG?'on':''}"><b>Nástupiště ${i+1}</b><span>${glab(G)}</span></button>`).join('')}</div>`:''}<div class="qzdst">Směr: ${top(L,x=>x.dst,4).join(', ')}</div>${L.map((x,i)=>`<div class="qdep ${live&&i<first?'qpast':''}" data-k="${x.k}"><div class="qt">${tt2(x.t)}</div><div class="qln ${x.tr?'':'A'}">${x.l}</div><div class="qdst">${x.dst}</div><div class="qkz">${x.k}</div></div>`).join('')}</div>`;
+ $('zpg').querySelectorAll('.qdep').forEach(e=>e.onclick=()=>{RET2='z';D=dd;open(e.dataset.k)});$('zpg').querySelectorAll('.qzg button').forEach(b=>b.onclick=()=>{ZG=+b.dataset.g;zrender()});if(live){const el=$('zpg').querySelectorAll('.qdep')[Math.max(0,first-1)];if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),50)}}
 $('zq').oninput=()=>{ZS='';zrender()};document.querySelectorAll('#zday button').forEach(b=>b.onclick=()=>{ZD=b.dataset.d;zrender()});
 /* provoz */
 let PF='';function pstate(ts,nm){if(!ts.length)return{s:'off',txt:'Dnes nejede'};const st=ts[0].tmin[0],en=ts.at(-1).tmin.at(-1);if(nm<st)return{s:'off',txt:'Vyjede v '+tt2(st),o:st};if(nm>en)return{s:'off',txt:'Skončil v '+tt2(en)};
