@@ -791,6 +791,29 @@ html.vzkp{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
 .tile .kxlv{margin-top:6px;font-size:12px;font-weight:800;color:#1e2f5c}.tile .kxlv i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e9e5b;margin-right:4px;vertical-align:middle}
 </style><style>.flt button,.vchips button{flex:none}.flt,.vchips{scrollbar-width:none;-webkit-overflow-scrolling:touch}.flt::-webkit-scrollbar,.vchips::-webkit-scrollbar{display:none}
 @media (max-width:380px){.bnav button{font-size:9.5px;letter-spacing:-.2px;min-width:0;overflow:hidden}.bnav button i{font-size:19px}.ah h1{font-size:19px}.seg button{font-size:13px;padding:8px 4px}.tile{padding:12px 10px 10px 14px}.tile .k{font-size:24px}.grid{gap:8px;padding:6px 10px 20px}}</style>
+<style>
+.bnav{display:none!important}
+#ap section{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+.qmb{flex:none;width:42px;height:42px;border-radius:12px;border:0;background:#ffffff22;color:#fff;font-size:22px;line-height:42px;padding:0;margin-left:auto;cursor:pointer}
+.dh .qmb{margin-left:8px}
+.ah .r{flex-wrap:nowrap!important}.ah .r h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ah .pbtn{white-space:nowrap;flex:none}
+@media (max-width:400px){.ah .lg{height:32px;padding:3px 5px}.ah .lg img{height:24px}.ah .pbtn{font-size:13px;padding:7px 9px}.qmb{width:38px;height:38px;line-height:38px}.ah .r{gap:8px}}
+#qmenu{position:fixed;inset:auto;top:0;left:0;right:0;bottom:0;z-index:200;display:none;background:#0006}
+body>div#qmenu#qmenu.on{display:block!important}
+#qmenu .mp{position:absolute;top:0;left:0;right:0;background:#fff;border-radius:0 0 20px 20px;padding:calc(env(safe-area-inset-top) + 10px) 12px 14px;box-shadow:0 8px 30px #0004;max-height:90%;overflow:auto}
+#qmenu .mh{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:18px;padding:4px 6px 10px;color:#1f2d55}
+#qmenu .mh button{border:0;background:#eef1f6;width:40px;height:40px;border-radius:12px;font-size:20px}
+#qmenu .mi{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;text-align:left;font-size:17px;font-weight:600;padding:13px 12px;border-radius:12px;color:#1c2333}
+#qmenu .mi i{font-style:normal;font-size:22px;width:30px;text-align:center}
+#qmenu .mi.on{background:#ffd400;color:#1f2d55}
+#qmenu .mt{font-size:12px;color:#7a8394;text-align:center;padding-top:8px}
+/* plynulejší posun */
+.tile,.card,.qpv{box-shadow:none!important;border:1px solid #e3e7ee}
+.ah{box-shadow:none!important;-webkit-transform:translateZ(0);transform:translateZ(0)}
+html,body{-webkit-overflow-scrolling:touch;overscroll-behavior-x:none}
+#ap{touch-action:pan-y pinch-zoom}
+#ap .flt,#ap .vchips,#ap #pmap,#ap .seg{touch-action:auto}
+</style>
 </head>
 <body><div id="vzkpage"><div class="bar"><label>Den <select id="vzkday"><option value="0">Pracovní den</option><option value="1">Víkend / svátek</option></select></label><label>Kurz <select id="vzksel"></select></label><button id="vzkpr">Tisk (oboustranně)</button><span style="font:13px Arial;opacity:.8">1. strana ranní (R), 2. strana odpolední (O)</span></div><div id="vzkout"></div></div>
 <nav class="tabs" role="tablist" aria-label="Zobrazení">
@@ -1880,5 +1903,21 @@ async function xrender(){document.querySelectorAll('#xfl button').forEach(b=>b.c
  $('xpg').innerHTML=h;$('xpg').querySelectorAll('.xr[data-e]').forEach(e=>e.onclick=()=>{XO=XO===e.dataset.e?'':e.dataset.e;xrender()});$('xpg').querySelectorAll('.xr[data-k]').forEach(e=>e.onclick=()=>{RET2='x';D=KD.PD[e.dataset.k]?'0':'1';open(e.dataset.k)})}
 document.querySelectorAll('#xfl button').forEach(b=>b.onclick=()=>{XF=b.dataset.f;xrender()});document.querySelectorAll('#xsub button').forEach(b=>b.onclick=()=>{XS=b.dataset.s;xrender()});
 list()})()</script>
+<div id="qmenu"><div class="mp"><div class="mh"><span>Menu</span><button id="qmx">✕</button></div><div id="qml"></div><div class="mt">Tip: přejeď prstem doleva/doprava kdekoli na stránce</div></div></div>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var ORD=[].slice.call(document.querySelectorAll('#bnav button')).map(function(b){return {v:b.dataset.v,i:b.querySelector('i').textContent,t:b.textContent.replace(b.querySelector('i').textContent,'')}});
+function cur(){var b=document.querySelector('#bnav button.on');return b?b.dataset.v:'home'}
+function goV(v){var b=document.querySelector('#bnav button[data-v="'+v+'"]');if(b)b.click()}
+function openM(){var c=cur();$('qml').innerHTML=ORD.map(function(o){return '<button class="mi'+(o.v===c?' on':'')+'" data-v="'+o.v+'"><i>'+o.i+'</i>'+o.t+'</button>'}).join('');[].forEach.call($('qml').querySelectorAll('.mi'),function(b){b.onclick=function(){closeM();goV(b.dataset.v)}});$('qmenu').classList.add('on')}
+function closeM(){$('qmenu').classList.remove('on')}
+$('qmx').onclick=closeM;$('qmenu').onclick=function(e){if(e.target===$('qmenu'))closeM()};
+[].forEach.call(document.querySelectorAll('#ap header.ah .r, #myv header.dh, #vzv header.dh'),function(h){var b=document.createElement('button');b.className='qmb';b.type='button';b.setAttribute('aria-label','Menu');b.textContent='☰';b.onclick=function(e){e.stopPropagation();openM()};h.appendChild(b)});
+/* swipe kdekoli */
+var sx=null,sy=0,st=0;
+function skip(el){while(el&&el!==document.body){if(el.matches&&el.matches('input,textarea,select,.flt,.vchips,#pmap,.leaflet-container,#qmenu,#dv,#det'))return true;if(el.scrollWidth>el.clientWidth+4){var o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}el=el.parentNode}return false}
+document.addEventListener('touchstart',function(e){if(e.touches.length!==1||$('ap').classList.contains('d')||$('qmenu').classList.contains('on')||skip(e.target)){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+document.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-st>800)return;var c=cur(),i=0;for(var k=0;k<ORD.length;k++)if(ORD[k].v===c)i=k;var n=i+(dx<0?1:-1);if(n<0||n>=ORD.length)return;goV(ORD[n].v)},{passive:true});
+})();</script>
 </body>
 </html>
