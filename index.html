@@ -702,7 +702,7 @@ html.vzkp{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
 .dh .bk{border:0;background:#ffffff26;color:#fff;font:700 17px inherit;font-family:inherit;border-radius:10px;padding:9px 14px}.dh .tt{flex:1;font-size:20px;font-weight:800}.dh .tt small{display:block;font-size:12px;font-weight:500;opacity:.8}
 .dh .ic{border:0;background:#ffffff26;color:#fff;font-size:20px;border-radius:10px;width:44px;height:40px}.dh .ic.on{color:var(--yel)}
 .dseg{display:flex;gap:0;margin:12px auto 0;max-width:420px;background:#dfe3ea;border-radius:11px;padding:3px}.dseg button{flex:1;border:0;background:none;font:700 16px inherit;font-family:inherit;padding:10px;border-radius:9px;color:#334}.dseg button.on{background:#fff;color:var(--nav);box-shadow:0 1px 4px #0002}
-#dv{padding:12px 8px 40px;display:flex;justify-content:center;overflow:hidden}html.vzkp,html.vzkp body{overflow-x:hidden!important}#dv .vzk{width:780px!important;min-width:780px!important;max-width:none!important;box-sizing:border-box;box-shadow:0 4px 18px #0002!important;margin:0!important;transform-origin:top center}
+#dv{padding:12px 8px 40px;display:flex;justify-content:center;overflow:hidden}html.vzkp,html.vzkp body{overflow:visible!important;height:auto!important}#dv .vzk{width:780px!important;min-width:780px!important;max-width:none!important;box-sizing:border-box;box-shadow:0 4px 18px #0002!important;margin:0!important;transform-origin:top center}
 .swh{text-align:center;color:#8a93a3;font-size:12px;margin-top:6px}
 .dh .pdf{border:0;background:#ffd400;color:#111;font:800 16px inherit;font-family:inherit;border-radius:10px;padding:10px 14px;text-decoration:none;white-space:nowrap}
 @media (max-width:560px){.ah h1{font-size:21px}#det .dh{flex-wrap:wrap;row-gap:8px}#det .dh .tt{flex:1 1 calc(100% - 100px)}#det .dh .add,#det .dh .pdf,#det .dh .ic{flex:1 1 auto}.ah .r{flex-wrap:wrap}.ah .r h1{flex:1 1 auto}.pbtn{padding:8px 10px;font-size:14px}.dh{gap:6px;padding-left:8px;padding-right:8px}.dh .bk{padding:8px 10px;font-size:15px}.dh .tt{font-size:17px}.dh .tt small{font-size:11px}.dh .ic{width:38px}.dh .pdf{padding:9px 10px;font-size:14px}.grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:6px 12px 24px}.tile .k{font-size:26px}.seg button{font-size:14px;padding:9px 6px}}
@@ -810,9 +810,22 @@ body>div#qmenu#qmenu.on{display:block!important}
 /* plynulejší posun */
 .tile,.card,.qpv{box-shadow:none!important;border:1px solid #e3e7ee}
 .ah{box-shadow:none!important;-webkit-transform:translateZ(0);transform:translateZ(0)}
-html,body{-webkit-overflow-scrolling:touch;overscroll-behavior-x:none}
-#ap{touch-action:pan-y pinch-zoom}
-#ap .flt,#ap .vchips,#ap #pmap,#ap .seg{touch-action:auto}
+#ap{max-width:100vw}
+</style>
+<style>
+.qsw{min-width:0}.qp{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dv{cursor:zoom-in}
+#qzoomb{display:block;margin:6px auto 0;border:0;background:#1f2d55;color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:12px}
+#qfull{position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;display:none;background:#2a3140;flex-direction:column}
+body>div#qfull#qfull.on{display:flex!important}
+html.vzkp.qfo,html.vzkp.qfo body{overflow:hidden!important;height:100%!important}
+#qfull .fb{flex:none;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;background:#1f2d55;color:#fff;flex-wrap:nowrap;position:relative;z-index:3}#qfull .fs{position:relative;z-index:1}#qfp{display:flex;gap:4px;border:0!important}#qfull .sp{border:0!important}
+#qfull .fb button{flex:none;border:0;background:#ffffff26;color:#fff;font-size:14px;font-weight:700;height:38px;min-width:38px;padding:0 9px;border-radius:10px}
+#qfull .fb button.on{background:#ffd400;color:#1f2d55}
+#qfull .fb .sp{flex:1}
+#qfull .fs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+#qfull .fw{padding:8px;display:inline-block}
+#qfull .fw .vzk{display:block!important;margin:0!important}
 </style>
 </head>
 <body><div id="vzkpage"><div class="bar"><label>Den <select id="vzkday"><option value="0">Pracovní den</option><option value="1">Víkend / svátek</option></select></label><label>Kurz <select id="vzksel"></select></label><button id="vzkpr">Tisk (oboustranně)</button><span style="font:13px Arial;opacity:.8">1. strana ranní (R), 2. strana odpolední (O)</span></div><div id="vzkout"></div></div>
@@ -1704,7 +1717,7 @@ setInterval(tick,1000);pull().then(tick);setInterval(()=>{if(!$('t-mapa').hidden
 <div class="flt" id="aflt"><button data-f="" class="on">Vše</button><button data-f="T">Trolejbusy</button><button data-f="A">Autobusy</button><button data-f="D">Dělené</button><button data-f="F">★ Oblíbené</button></div></header>
 <div id="alist"></div></section>
 <section id="det"><header class="dh"><button class="bk" id="aback">‹ Kurzy</button><div class="tt" id="att"></div><button class="add" id="ajel">✓ Jel jsem</button><button class="add" id="aadd">+ K tisku</button><a class="pdf" id="apdf" target="_blank" rel="noopener">📄 PDF</a><button class="ic" id="afav">☆</button><button class="ic" id="aprint">⎙</button></header>
-<div id="kinfo"></div><div class="dseg" id="apart"><button data-p="R">Ranní</button><button data-p="O">Odpolední</button></div><div class="swh">Přejeď prstem doleva/doprava pro druhou stranu</div><div id="dv"></div></section><section id="prv"><header class="dh"><button class="bk" id="apback">‹ Kurzy</button><div class="tt">Složka k tisku<small id="apsub"></small></div></header><div class="pact"><button class="go" id="apgo">🖨 Vytisknout vše</button><button class="cl" id="apcl">Vyprázdnit</button></div><div class="plist" id="apl"></div><div class="sec" style="max-width:760px;margin:0 auto">Celé balíky v PDF</div><div class="pact"><a href="pdf/vsechny-pracovni-dny.pdf" target="_blank" rel="noopener">📄 Všechny – pracovní dny</a><a href="pdf/vsechny-vikendy-svatky.pdf" target="_blank" rel="noopener">📄 Všechny – víkendy a svátky</a></div></section><section id="myv"><header class="dh"><button class="bk" id="amback">‹ Kurzy</button><div class="tt">Moje kurzy<small id="amsub"></small></div></header>
+<div id="kinfo"></div><div class="dseg" id="apart"><button data-p="R">Ranní</button><button data-p="O">Odpolední</button></div><div class="swh">Přejeď prstem pro druhou stranu · ťukni pro zvětšení</div><div id="dv"></div></section><section id="prv"><header class="dh"><button class="bk" id="apback">‹ Kurzy</button><div class="tt">Složka k tisku<small id="apsub"></small></div></header><div class="pact"><button class="go" id="apgo">🖨 Vytisknout vše</button><button class="cl" id="apcl">Vyprázdnit</button></div><div class="plist" id="apl"></div><div class="sec" style="max-width:760px;margin:0 auto">Celé balíky v PDF</div><div class="pact"><a href="pdf/vsechny-pracovni-dny.pdf" target="_blank" rel="noopener">📄 Všechny – pracovní dny</a><a href="pdf/vsechny-vikendy-svatky.pdf" target="_blank" rel="noopener">📄 Všechny – víkendy a svátky</a></div></section><section id="myv"><header class="dh"><button class="bk" id="amback">‹ Kurzy</button><div class="tt">Moje kurzy<small id="amsub"></small></div></header>
 <div class="mform"><label>Datum<input type="date" id="mdt"></label><label>Den<select id="mden"><option value="0">Pracovní den</option><option value="1">Víkend · svátek</option></select></label>
 <label>Kurz<select id="mk"></select></label><label>Část<select id="mp"><option value="R">Ranní</option><option value="O">Odpolední</option><option value="C">Celý kurz</option></select></label>
 <label>Vůz (ev. č.)<input id="mv" inputmode="numeric" placeholder="např. 493"></label><label>Poznámka<input id="mn" placeholder=""></label><button id="madd">+ Přidat</button></div>
@@ -1918,6 +1931,32 @@ var sx=null,sy=0,st=0;
 function skip(el){while(el&&el!==document.body){if(el.matches&&el.matches('input,textarea,select,.flt,.vchips,#pmap,.leaflet-container,#qmenu,#dv,#det'))return true;if(el.scrollWidth>el.clientWidth+4){var o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}el=el.parentNode}return false}
 document.addEventListener('touchstart',function(e){if(e.touches.length!==1||$('ap').classList.contains('d')||$('qmenu').classList.contains('on')||skip(e.target)){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
 document.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-st>800)return;var c=cur(),i=0;for(var k=0;k<ORD.length;k++)if(ORD[k].v===c)i=k;var n=i+(dx<0?1:-1);if(n<0||n>=ORD.length)return;goV(ORD[n].v)},{passive:true});
+})();</script>
+<div id="qfull"><div class="fb"><button id="qfx">‹ Zpět</button><div id="qfp"></div><div class="sp"></div><button id="qfm">−</button><button id="qfw">↔</button><button id="qfpl">+</button></div><div class="fs" id="qfs"><div class="fw" id="qfw2"></div></div></div>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var OK=(function(){try{return CSS.supports('zoom','0.5')}catch(e){return false}})();
+var Z=1,W=0,H=0,moved=false;
+function vis(){var a=$('dv').querySelectorAll('.vzk');for(var i=0;i<a.length;i++)if(a[i].style.display!=='none')return a[i];return null}
+function apply(){var w=$('qfw2'),e=w.firstChild;if(!e)return;if(OK){e.style.zoom=Z.toFixed(3);w.style.width='';w.style.height=''}else{e.style.transformOrigin='top left';e.style.transform='scale('+Z.toFixed(3)+')';w.style.width=(W*Z+16)+'px';w.style.height=(H*Z+16)+'px'}}
+function fitW(){Z=Math.max(.3,($('qfs').clientWidth-16)/W);apply()}
+function build(){var s=vis();if(!s)return;var c=s.cloneNode(true);c.style.zoom='';c.style.transform='';c.style.display='block';$('qfw2').innerHTML='';$('qfw2').appendChild(c);W=c.offsetWidth;H=c.offsetHeight;
+ var ps=[].slice.call(document.querySelectorAll('#apart button'));var two=$('apart').style.display!=='none';$('qfp').innerHTML=two?ps.map(function(b){return '<button data-p="'+b.dataset.p+'" class="'+(b.classList.contains('on')?'on':'')+'">'+(b.dataset.p==='R'?'Ranní':'Odpol.')+'</button>'}).join(''):'';
+ [].forEach.call($('qfp').querySelectorAll('button'),function(b){b.onclick=function(){var o=document.querySelector('#apart button[data-p="'+b.dataset.p+'"]');if(o)o.click();var z=Z;build();Z=z;apply();$('qfs').scrollTop=0}})}
+function openF(){if(!vis())return;$('qfull').classList.add('on');document.documentElement.classList.add('qfo');build();fitW();$('qfs').scrollTop=0;$('qfs').scrollLeft=0}
+function closeF(){$('qfull').classList.remove('on');document.documentElement.classList.remove('qfo');$('qfw2').innerHTML=''}
+window.__qfOpen=openF;
+$('qfx').onclick=closeF;$('qfpl').onclick=function(){Z=Math.min(4,Z*1.25);apply()};$('qfm').onclick=function(){Z=Math.max(.3,Z/1.25);apply()};$('qfw').onclick=fitW;
+var b=document.createElement('button');b.id='qzoomb';b.type='button';b.textContent='🔍 Zvětšit jízdní řád';b.onclick=openF;$('dv').parentNode.insertBefore(b,$('dv'));
+var t0=null;$('dv').addEventListener('touchstart',function(e){t0=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+$('dv').addEventListener('click',function(e){openF()});
+$('dv').addEventListener('touchend',function(e){if(!t0)return;var t=e.changedTouches[0];if(Math.abs(t.clientX-t0[0])>12||Math.abs(t.clientY-t0[1])>12){t0=null;e.preventDefault&&0;return}t0=null});
+/* pinch */
+var pd=0,pz=1;function dist(e){var a=e.touches[0],c=e.touches[1];return Math.sqrt(Math.pow(a.clientX-c.clientX,2)+Math.pow(a.clientY-c.clientY,2))}
+$('qfs').addEventListener('touchstart',function(e){if(e.touches.length===2){pd=dist(e);pz=Z}},{passive:true});
+$('qfs').addEventListener('touchmove',function(e){if(e.touches.length===2&&pd){e.preventDefault();Z=Math.max(.3,Math.min(4,pz*dist(e)/pd));apply()}},{passive:false});
+$('qfs').addEventListener('touchend',function(e){if(e.touches.length<2)pd=0},{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeF()});addEventListener('popstate',closeF);
 })();</script>
 </body>
 </html>
