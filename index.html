@@ -1931,7 +1931,8 @@ async function xrender(){document.querySelectorAll('#xfl button').forEach(b=>b.c
  if(XS==='k'){const K=Object.values(KZ).sort((a,b)=>a.k-b.k);h+=`<div class="qcard">${K.map(q=>`<div class="xr" data-k="${q.k}"><div class="xn" style="color:#1e2f5c">${q.k}</div><div class="xb"><small style="white-space:normal">${top(q.v,8).map(([e,c])=>`<span class="qvz">#${e}${c>1?' ×'+c:''}</span>`).join(' ')}</small></div><div class="xc">${Object.keys(q.v).length}</div></div>`).join('')}</div>`}
  $('xpg').innerHTML=h;$('xpg').querySelectorAll('.xr[data-e]').forEach(e=>e.onclick=()=>{XO=XO===e.dataset.e?'':e.dataset.e;xrender()});$('xpg').querySelectorAll('.xr[data-k]').forEach(e=>e.onclick=()=>{RET2='x';D=KD.PD[e.dataset.k]?'0':'1';open(e.dataset.k)})}
 document.querySelectorAll('#xfl button').forEach(b=>b.onclick=()=>{XF=b.dataset.f;xrender()});document.querySelectorAll('#xsub button').forEach(b=>b.onclick=()=>{XS=b.dataset.s;xrender()});
-list()})()</script>
+list()})();(function(){function go(){var m=location.hash.match(/k=(\d+)(?:&d=([01]))?/);if(!m)return;try{if(m[2]!=null){var b=document.querySelector('#aday button[data-d="'+m[2]+'"]');if(b)b.click()}setTimeout(function(){var t=document.querySelector('.tile[data-k="'+m[1]+'"]');if(t)t.click()},120)}catch(e){}}setTimeout(go,250);addEventListener('hashchange',go)})();
+</script>
 <div id="qmenu"><div class="mp"><div class="mh"><span>Menu</span><button id="qmx">✕</button></div><div id="qml"></div><a class="mi" href="https://stepidvo-dotcom.github.io/idos/" target="_blank" rel="noopener" style="text-decoration:none"><i>🧭</i>Spojení (IDOS)</a><div class="mt">Tip: přejeď prstem doleva/doprava kdekoli na stránce</div></div></div>
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
