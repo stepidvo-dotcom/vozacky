@@ -758,7 +758,7 @@ const HAV=['Dopravní nehoda','Zranění cestujícího','Napadení řidiče','Po
 const OPR=['Nesvítí světlo','Nejdou dveře','Nefunguje plošina','Nefunguje označovač','Topení / klimatizace'];
 const SIGNS=['PROMIŇTE|SLUŽEBNÍ JÍZDA','PROMIŇTE|NEJEDU','MIMO PROVOZ','DO VOZOVNY','ZKUŠEBNÍ JÍZDA','CVIČNÁ JÍZDA','ZVLÁŠTNÍ JÍZDA','NÁHRADNÍ DOPRAVA','SMLUVNÍ PŘEPRAVA','MANIPULAČNÍ JÍZDA','DOPRAVNÍ PODNIK|MĚSTA PARDUBIC A. S.','PŘESTÁVKA'];
 const TIX=[{n:'Základní',d:'zóna I · 45 min',p:50},{n:'Zlevněná',d:'zóna I · 45 min',p:25},{n:'Základní I+II',d:'zóny I+II · 60 min',p:70,z2:1},{n:'Zlevněná I+II',d:'zóny I+II · 60 min',p:35,z2:1},{n:'Zavazadlo/pes',d:'zóna I',p:25},{n:'Doplatek II.z.',d:'k časové jízdence',p:20,z2:1}];
-const DOPL=['Prosíme, uvolněte prostor u dveří','Prosíme, držte se za jízdy','Vůz pokračuje jako manipulační jízda, prosíme, vystupte','Z technických důvodů vůz dále nepokračuje','Vůz jede odklonem, zastávky na trase objízdné nejsou obsluhovány','Prosíme, nenastupujte, vůz je přeplněn','Ve voze je zakázáno kouřit a jíst','Pamatujte na ztracené věci, nezapomeňte svá zavazadla','Žádáme cestující, aby uvolnili místo pro kočárek nebo vozík','Děkujeme, že cestujete MHD'];
+const DOPL=["Vážení cestující, z technických důvodů vozidlo dále nepokračuje. Prosíme, vystupte.", "Vážení cestující, spoj dále pokračuje po odklonové trase.", "Vážení cestující, uvolněte prosím prostor vyhrazený pro kočárek nebo invalidní vozík.", "Vážení cestující, vozidlo je klimatizováno. Neotevírejte prosím okna.", "Vážení cestující, omlouváme se za zpoždění spoje. Děkujeme za pochopení.", "Vážení cestující, čekáme na čas odjezdu dle jízdního řádu.", "Vážení cestující, spoj vyčká v zastávce na příjezd navazujícího spoje. Děkujeme za pochopení.", "Vážení cestující, při vystupování z vozidla dbejte zvýšené opatrnosti.", "Vážení cestující, ve večerních a nočních hodinách je nástup do vozidla povolen pouze předními dveřmi.", "Vážení cestující, probíhá přepravní kontrola. Připravte si prosím své jízdní doklady ke kontrole."];
 const ODKL=['Bez odklonu','Odklon – uzavírka Palackého','Odklon – výluka Hlavní nádraží'];
 const TASKS=[
  {t:'Zahájení směny',it:[['login','Přihlaste se osobním číslem'],['svc','Služba → Zadání služby (linka a pořadí)'],['dep','Na výchozí zastávce stiskněte Odjezd'],['bell','Zvonek před odjezdem a vyjetí']]},
@@ -907,7 +907,7 @@ function render(){applyJas();S.saleOn=S.view==='sale';S.svcEdit=!!(S.drv&&S.line
   <div class="arw"><button data-ds="s-1">◀</button><b>${D.i+1} / ${t.stops.length}</b><button data-ds="s1">▶</button></div>
   <div class="dr"><i>Následuje</i><b>${t.stops[D.i]}</b><span>${H(t.tmin[D.i])}</span></div></div><div class="cls three"><button data-go="svc">Zrušit</button><button class="alt" data-a="dsok">Potvrdit</button></div></div>`}
  else if(v==='opr')h+=page('OPRAVENKA',OPR.map((o,i)=>`<button data-opr="${i}">${o}</button>`).join(''),'one','menu');
- else if(v==='dopl')h+=page('DOPLŇKOVÉ HLÁŠENÍ',DOPL.map((o,i)=>`<button data-dopl="${i}">${o}</button>`).join(''),'one','menu');
+ else if(v==='dopl')h+=page('DOPLŇKOVÉ HLÁŠENÍ',DOPL.map((o,i)=>`<button data-dopl="${i}">${o.replace(/^Vážení cestující, /,'').replace(/^./,c=>c.toUpperCase())}</button>`).join(''),'one','menu');
  else if(v==='hav')h+=page('HAVÁRIE',HAV.map((m,i)=>`<button data-hav="${i}">${m}</button>`).join(''));
  else if(v==='odk')h+=page('ODKLON',ODKL.map((o,i)=>`<button data-odk="${i}" style="${S.odk===i?'background:#f0b429;color:#111':''}">${o}</button>`).join(''),'one');
  else if(v==='alarm')h+=page('BUDÍK',`<p>${S.alarm?'Budík zazvoní v '+hm(S.alarm):'Budík pro pauzu na konečné.'}</p>${[5,10,15,20,30].map(m=>`<button data-alarm="${m}">Za ${m} min</button>`).join('')}<button data-alarm="0">Zrušit budík</button>`);
@@ -1019,7 +1019,7 @@ scr.addEventListener('click',e=>{
  else if(d.odk){S.odk=+d.odk;log(ODKL[S.odk]);if(S.done.has('odkOn')&&S.odk===0)ev('odk');if(S.odk)S.done.add('odkOn');S.view='main';render()}
  else if(d.hav){const x=HAV[d.hav];S.view='main';send('Havárie: '+x,`Přijato „${x}“. Zastavte na bezpečném místě, dispečer volá.`);render()}
  else if(d.opr){const x=OPR[d.opr];ev('opr');S.view='main';send('Opravenka: '+x,`Závada „${x}“ zapsána, předejte vůz po návratu do vozovny.`);render()}
- else if(d.dopl){const x=DOPL[d.dopl];ev('dopl');sayParts([[x+'.',true]]);log('Doplňkové hlášení: '+x);S.view='main';render()}
+ else if(d.dopl){const x=DOPL[d.dopl];ev('dopl');sayParts([[x,true]]);log('Doplňkové hlášení: '+x);S.view='main';render()}
  else if(d.code){ev('sent');send(DISP[d.code],`Přijato „${DISP[d.code]}“. Pokračujte podle pokynů.`);render()}
  else if(d.ack){const m=S.msgs.find(m=>m.id==d.ack);if(m){m.ack=true;ev('ack');log('Zpráva potvrzena');render()}}
  else if(d.sign){const k=+d.sign;S.sign=k<0?null:k;log(k<0?'Nápisy: normální (linka a cíl)':'Nápis na panely: '+SIGNS[k].replace('|',' / '));S.view='main';render()}
