@@ -1367,7 +1367,7 @@ function signTick(){
   ledRender(F,big);ledRender(Sd,big);ledRender(Rr,(set,C,R)=>{const LR=DPLED16,x0=Math.floor((C-LR[0].length)/2),y0=Math.floor((R-LR.length)/2);LR.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==='#')set(x0+x,y0+y)})});return}
  const shown=S&&S.line&&(S.phase!=='wait'||S.armed);
  if(!shown){[F,Sd,Rr].forEach(c=>ledRender(c,()=>{}));return}
- const st=S.stops,SD=signDestName(),sn=SNAME(SD),dest=sn[0].toUpperCase(),vx0=[...odkX(st),...viaX(st)],vv=vx0,vs=vx0.length?vx0:via(st,3),k=Math.floor(Date.now()/3000),vS=S.odk?'Jede odklonem':vs.length?vs[k%vs.length]:'',v=S.odk?'Jede odklonem':vv.length?vv[k%vv.length]:'',dS=(SIDEN[SD]||sn[0]).toUpperCase();
+ const st=S.stops,SD=signDestName(),sn=SNAME(SD),dest=sn[0].toUpperCase(),vx0=[...odkX(st),...viaX(st)],vv=vx0,vs=[...new Set([...vx0,...via(st,3).filter(x=>!vx0.includes(x))])],k=Math.floor(Date.now()/3000),vS=S.odk?'Jede odklonem':vs.length?vs[k%vs.length]:'',v=S.odk?'Jede odklonem':vv.length?vv[k%vv.length]:'',dS=(SIDEN[SD]||sn[0]).toUpperCase();
  const two=(set,C,R,noVia,side)=>{const v2=noVia?'':side?vS:v;const isO=!!v2&&(S.odk||odkX(st).includes(v2));const ln=String(S.line),ns=tw(ln,3,1)+6<=C*.25?3:2,nw=tw(ln,ns,1);
   tdraw((x,y)=>set(x,y,2),ln,2+Math.max(0,Math.floor((C*.2-nw)/2)),Math.floor((R-7*ns)/2),ns,2,8,1);
   const x0=Math.max(Math.round(C*.2),nw+6),av=C-x0-2,cx=t=>x0+Math.max(0,Math.floor((av-t)/2));
