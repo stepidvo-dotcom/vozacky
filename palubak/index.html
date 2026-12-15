@@ -774,7 +774,7 @@ const $=id=>document.getElementById(id),scr=$('scr'),pad=n=>String(n).padStart(2
 const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const hms=d=>hm(d)+':'+pad(d.getSeconds());
 let S,voice=true,gps=null,bt=null,BELL=30,ac=null;
-function init(){S={view:'login',inp:'',err:'',drv:'',line:null,por:'',dir:0,stops:[],dep:0,idx:0,phase:'',arr:0,arrAt:0,armed:false,rang:false,cdOff:false,odk:0,delay:0,door:false,msgs:[],banner:'',done:new Set(),log:[],dispSent:false,vol:[50,60,60,14,100,100],sign:null,alarm:0,saver:false};$('log').innerHTML='';render();tasks();log('Terminál zapnut')}
+function init(){S={manual:true,view:'login',inp:'',err:'',drv:'',line:null,por:'',dir:0,stops:[],dep:0,idx:0,phase:'',arr:0,arrAt:0,armed:false,rang:false,cdOff:false,odk:0,delay:0,door:false,msgs:[],banner:'',done:new Set(),log:[],dispSent:false,vol:[50,60,60,14,100,100],sign:null,alarm:0,saver:false};$('log').innerHTML='';render();tasks();log('Terminál zapnut')}
 function ev(k){if(!S.done.has(k)){S.done.add(k);tasks()}}
 function log(t){S.log.unshift([hm(Date.now()),t]);$('log').innerHTML=S.log.map(l=>`<div><time>${l[0]}</time><span>${l[1]}</span></div>`).join('')}
 function tasks(){const el=$('stat');if(!el||!S)return;const ph={wait:'Čeká na odjezd',drive:'Jízda',stop:'Stojí na zastávce',end:'Konečná'};
