@@ -766,7 +766,7 @@ const TASKS=[
  {t:'Dispečink a závady',it:[['sent','Odešlete zprávu dispečinku'],['ack','Potvrďte zprávu od dispečinku'],['opr','Menu → Opravenka: nahlaste závadu']]},
  {t:'Konec směny',it:[['end','Dojeďte na konečnou'],['out','Služba → Odhlášení řidiče']]}
 ];
-const HAND='<svg class="hand" viewBox="0 0 20 20" aria-label="na znamení"><rect x=".75" y=".75" width="18.5" height="18.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 16.5c-1.6-1.4-2.6-3.1-3-4.7-.2-.8.8-1.2 1.3-.5l1.2 1.6V5.6c0-1.1 1.5-1.1 1.5 0V10V4.4c0-1.1 1.5-1.1 1.5 0V10V4.9c0-1.1 1.5-1.1 1.5 0V10V6c0-1.1 1.5-1.1 1.5 0v6.5c0 2-1 3.4-2.2 4H7z" fill="currentColor"/></svg>';
+const HAND='<svg class="hand" viewBox="0 0 20 20" aria-label="na znamení"><rect x=".75" y=".75" width="18.5" height="18.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path transform="translate(1.76 0)" d="M7 16.5c-1.6-1.4-2.6-3.1-3-4.7-.2-.8.8-1.2 1.3-.5l1.2 1.6V5.6c0-1.1 1.5-1.1 1.5 0V10V4.4c0-1.1 1.5-1.1 1.5 0V10V4.9c0-1.1 1.5-1.1 1.5 0V10V6c0-1.1 1.5-1.1 1.5 0v6.5c0 2-1 3.4-2.2 4H7z" fill="currentColor"/></svg>';
 const DOOR=o=>`<svg class="dsv" viewBox="0 0 24 24" aria-label="${o?'dveře otevřené':'dveře zavřené'}" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/>${o?'<path d="M5 19V7.5a2 2 0 0 1 4 0V19z"/><path d="M15 19V7.5a2 2 0 0 1 4 0V19z"/>':'<path d="M5 19V7.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V19z"/><path d="M12 19V7.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V19z"/>'}</svg>`;
 const $=id=>document.getElementById(id),scr=$('scr'),pad=n=>String(n).padStart(2,'0');
 const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
