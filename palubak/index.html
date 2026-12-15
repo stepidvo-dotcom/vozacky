@@ -1209,7 +1209,7 @@ function xferWE(stop){if(!WEC){WEC=[];const seen=new Set();for(const v of Object
 function xferAll(stop){if(isWE())return xferWE(stop);const si=TT.names.indexOf(stop);if(si<0)return[];const now=(xNow()-day0())/1000,best={};
  for(const[ln,dirs]of Object.entries(TT.lines)){if(ln===String(S.line))continue;dirs.forEach((D,di)=>{const k=D.st.indexOf(si);if(k<0)return;for(const t of D.tr){const o=TT.pats[t[0]][k];if(o<0)continue;const dep=t[1]+o,dl=xDly(ln+'/'+di+'/'+dep),s=(dep+dl)*60-now;if(s<=-30||s>3600)continue;let last=-1;TT.pats[t[0]].forEach((x,q)=>{if(x>=0)last=q});if(last===k)continue;const dst=TT.names[D.st[last]],key=ln+'|'+dst;(best[key]=best[key]||[]).push({n:ln,d:dst,t:TROL.includes(ln)?'t':'',pl:platAt(stop,ln,TT.names[D.st[k+1]],di),dl,s})}})}
  return xPick(Object.values(best).flatMap(v=>v.sort((a,b)=>a.s-b.s).filter((r,i,a)=>!i||r.s!==a[i-1].s).slice(0,2).map((r,i)=>(r.k=i,r))),6)}
-function xPick(a,n){const f=a.filter(r=>!r.k).sort((x,y)=>x.s-y.s),g=a.filter(r=>r.k).sort((x,y)=>x.s-y.s);return f.slice(0,n).concat(g.slice(0,Math.max(0,n-f.length))).sort((x,y)=>x.s-y.s)}
+function xPick(a,n){const b=a.slice().sort((x,y)=>x.s-y.s),seen=new Set(),t0=[],t1=[],t2=[];for(const r of b){if(r.k)t2.push(r);else if(!seen.has(r.n)){seen.add(r.n);t0.push(r)}else t1.push(r)}return t0.concat(t1,t2).slice(0,n).sort((x,y)=>x.s-y.s)}
 const xMin=s=>s<=0?'odjíždí':s<=30?'&lt;1 min':Math.max(1,Math.round(s/60))+' min';
 function lcdRender(el,noX){
  if(!el)return;const now=new Date(),tm=`<div class="ltime">${['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'][now.getDay()]}<br>${now.getDate()}.${now.getMonth()+1}.${now.getFullYear()}<b>${hm(now)}</b><img class="plogo dplimg" src="${DPLG}" alt="DPMP"></div>`;
