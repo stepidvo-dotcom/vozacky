@@ -1222,8 +1222,8 @@ function lcdRender(el,noX){
  const sj=!!(S.kind||S.sign!=null),xf=sj?[]:xferAll(st[i0]),showX=!noX&&!sj&&S.phase!=='end'&&xf.length>0&&cyc>=10;
  const base=Math.floor(now.getTime()/60000);
  const cap=S.phase==='drive'?'Příští zastávka / <i>Next stop</i>':S.phase==='end'?'Konečná zastávka / <i>Terminus</i>':'Zastávka / <i>Stop</i>';
- const pills=[!sj&&S.phase!=='end'&&!xf.length?'Bez možnosti přestupu na jinou linku':''].filter(Boolean);
- const pl=sj?[]:stopLines(st[i0]),plH=pl.length?`<div class="plin${pl.length>12?' many':''}"><em class="pll">přestup na linky:</em><span>${pl.map(n=>`<i class="${TROL.includes(n)?'t':''}">${n}</i>`).join('')}</span></div>`:'';
+ const pl=sj?[]:stopLines(st[i0]);const pills=[!sj&&S.phase!=='end'&&!pl.length?'Bez možnosti přestupu na jinou linku':''].filter(Boolean);
+ const _pl=pl,plH=pl.length?`<div class="plin${pl.length>12?' many':''}"><em class="pll">přestup na linky:</em><span>${pl.map(n=>`<i class="${TROL.includes(n)?'t':''}">${n}</i>`).join('')}</span></div>`:'';
  const first=`<div class="it first${st[i0].length>22?' long':''}${pl.length?' haspl':''}"><small>${cap}</small>${nm(i0)}${plH}</div>${pills.length?`<div class="pills">${pills.map(t=>`<span class="pill">${t}</span>`).join('')}</div>`:''}`;
  const rows=list.slice(1).map(i=>`<div class="it">${nm(i)}</div>`).join('');
  const mid=showX?`<div class="mid nofoot"><div class="blue xmode">${first}<div class="xp"><div class="xph"><b>nejbližší možnost přestupu:</b></div><div class="xpg">${xf.map(r=>`<div class="xpr"><span class="xl ${r.t}">${r.n}</span><span class="d">${r.d}</span><span class="pl">${r.pl}</span><span class="m">${xMin(r.s)}</span></div>`).join('')}</div></div></div></div>`
