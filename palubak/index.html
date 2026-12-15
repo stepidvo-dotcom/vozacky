@@ -37,7 +37,7 @@ h1{font:700 clamp(28px,4vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6
 .door{position:absolute;left:50%;transform:translateX(-50%);display:inline-flex;color:#3c464d}.door .dsv{width:6.5cqw;height:6.5cqw}
 .door.open{color:#3c464d}
 .hand{width:1em;height:1em;vertical-align:-.12em;margin-right:.35em;flex:none}
-.sreq{display:inline-flex;align-items:center;gap:.6cqw;background:#d8342c;color:#fff;padding:.6cqw 1.2cqw;border-radius:.6cqw;font-size:4.4cqw;animation:bl 1s steps(2) infinite}.sreq small{font-size:2.4cqw;font-weight:700}
+.sreq{display:inline-flex;align-items:center;gap:.6cqw;background:#1f2d5a;color:#fff;padding:.8cqw 1.4cqw;border-radius:.4cqw;font-size:4.4cqw}.sreq small{font-size:2.4cqw;font-weight:700}
 @keyframes bl{50%{opacity:.55}}
 .clock{margin-left:auto;text-align:right;line-height:1}
 .clock b{display:block;color:#1e2f5c;font-size:5cqw;font-variant-numeric:tabular-nums}
@@ -962,7 +962,7 @@ function depart(){if(S.idx>=S.stops.length-1)return;S.idx++;S.phase='drive';S.de
 function press(){if(S.phase!=='drive'||S.stopReq||S.nonstop)return;S.stopReq=true;S.pressAt=0;audio();ding();log('Cestující zmáčkl tlačítko STOP');if(S.view==='main')render()}
 function arrive(manual){const last=S.idx===S.stops.length-1;
  if(!manual&&S.nonstop&&!last){log(`${S.stops[S.idx]}: jízda na cíl – projeto`);depart();return}
- if(!manual&&S.rq[S.idx]&&!S.stopReq&&!last){log(`${S.stops[S.idx]}: na znamení, nikdo nevystupuje ani nečeká – projeto`);if(S.view==='main')banner(`${S.stops[S.idx]} projeta bez zastavení`);depart();return}
+ if(!manual&&S.rq[S.idx]&&!S.stopReq&&!last){log(`${S.stops[S.idx]}: na znamení, nikdo nevystupuje ani nečeká – projeto`);if(S.view==='main')render();depart();return}
  S.phase='stop';S.arr=Date.now();S.door=true;S.stopReq=false;S.pressAt=0;
  const d=Math.round((Date.now()-plan(S.idx))/60000);if(d>0)log(`${S.stops[S.idx]}: zpoždění ${d} min`);
  if(S.idx===3&&!S.dispSent){S.dispSent=true;setTimeout(()=>incoming('Uzavírka na Palackého, počítejte se zdržením asi 3 min. Potvrďte příjem.'),1500)}
@@ -1018,7 +1018,7 @@ scr.addEventListener('click',e=>{
  else if(d.odk){S.odk=+d.odk;log(ODKL[S.odk]);if(S.done.has('odkOn')&&S.odk===0)ev('odk');if(S.odk)S.done.add('odkOn');S.view='main';render()}
  else if(d.hav){const x=HAV[d.hav];S.view='main';send('Havárie: '+x,`Přijato „${x}“. Zastavte na bezpečném místě, dispečer volá.`);render()}
  else if(d.opr){const x=OPR[d.opr];ev('opr');S.view='main';send('Opravenka: '+x,`Závada „${x}“ zapsána, předejte vůz po návratu do vozovny.`);render()}
- else if(d.dopl){const x=DOPL[d.dopl];ev('dopl');say(x);log('Doplňkové hlášení: '+x);S.view='main';banner('Hlášení: '+x)}
+ else if(d.dopl){const x=DOPL[d.dopl];ev('dopl');sayParts([[x+'.',true]]);log('Doplňkové hlášení: '+x);S.view='main';banner('Hlášení: '+x)}
  else if(d.code){ev('sent');send(DISP[d.code],`Přijato „${DISP[d.code]}“. Pokračujte podle pokynů.`);render()}
  else if(d.ack){const m=S.msgs.find(m=>m.id==d.ack);if(m){m.ack=true;ev('ack');log('Zpráva potvrzena');render()}}
  else if(d.sign){const k=+d.sign;S.sign=k<0?null:k;log(k<0?'Nápisy: normální (linka a cíl)':'Nápis na panely: '+SIGNS[k].replace('|',' / '));S.view='main';render()}
@@ -1417,7 +1417,7 @@ function vTap(){const el=$(P.scr);if(P.sale&&!S.drv){if(V.paying)return;V.paying
  vFlash('read',`${vHead()}<div class="vbody read"><b>NAČÍTÁM DATA<br>Z KARTY</b><div class="bar"><i style="animation-duration:1.2s"></i></div></div>`,1300);
  let k=0;const t=setInterval(()=>{V.leds=++k;valTick();if(k>=4)clearInterval(t)},280);
  setTimeout(()=>{vFlash('read',`${vHead()}<div class="vbody read"><b>NAČÍTÁM DATA<br>Z KARTY</b><div class="bar"><i style="animation:none;width:100%"></i></div><small>Čtení karty OK<br>Odejměte kartu</small></div>`,900)},1300);
- setTimeout(()=>{ding();V.leds=0;const out=V.inside&&!mode;V.inside=!out;V.mode='';log(mode?`Odbavení kartou: ${mode}`:out?'Karta: označen výstup':'Karta: označen nástup');if(P.sale)valNote(mode?`Odbavení kartou: ${mode}`:out?'Označen výstup – karta':'Označen nástup – karta');
+ setTimeout(()=>{ding();V.leds=0;const out=V.inside&&!mode;V.inside=!out;V.mode='';if(!out&&S.line&&S.phase!=='end'){S.stopReq=true;try{if(S.view==='main')render()}catch(e){}}log(mode?`Odbavení kartou: ${mode}`:out?'Karta: označen výstup':'Karta: označen nástup');if(P.sale)valNote(mode?`Odbavení kartou: ${mode}`:out?'Označen výstup – karta':'Označen nástup – karta');
   vFlash('paid',`${vHead()}<div class="vbody paid"><b>OZNAČEN<br><big>${out?'VÝSTUP':'NÁSTUP'}</big></b>${out?'<small>Děkujeme, šťastnou cestu</small>':'<small>Při výstupu kartu přiložte znovu</small>'}${mode?`<small>${mode}</small>`:''}${CHK}</div><div class="vback"><button>‹</button></div>`,3500);say(out?'Označen výstup.':'Označen nástup.')},2200)}
 $(P.scr).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;const v=b.dataset.v;
  if(v.startsWith('lang:')){V.lang=v.slice(5);V.langAt=Date.now();valTick();return}
