@@ -977,13 +977,13 @@ function key(k){
  }else if(S.inp.length<6){S.inp+=k;S.err=''}
  render();
 }
-function turn(){if(S.adhoc){const m=S.adhoc;S.adhoc=null;S.nonstop=false;log(m==='cil'?'Jízda na cíl ukončena':'Posilový spoj ukončen');if(S.shift){const T=shiftTrips(S.shift);S.ti=Math.min(nextTripIdx(T),T.length-1);setTrip();log(`Návrat na kurz ${S.shift}: ${S.kind?KN[S.kind]:'linka '+S.line}, ${S.stops[0]} ${hm(S.dep)}`);if(S.view==='main')render();return}S.line=null;S.stops=[];S.phase='';S.view='main';render();return banner(m==='cil'?'Jízda na cíl ukončena – zadejte službu':'Posilový spoj ukončen – zadejte službu')}
- const T=shiftTrips(S.shift);if(S.ti+1>=T.length){log('Konec kurzu '+S.shift);S.phase='end';setTimeout(()=>{if(!S.drv||S.phase!=='end')return;log('Odhlášen řidič '+S.drv+' (konec kurzu)');S.drv='';S.line=null;S.phase='';S.sign=null;S.autoSign=false;S.kind='';S.inp='';S.view='login';render()},5000);return banner('Konec kurzu – vůz je ve vozovně')}S.ti++;setTrip();log(`Další spoj kurzu ${S.shift}: ${S.kind?KN[S.kind]:'linka '+S.line}, ${S.stops[0]} ${hm(S.dep)} → ${S.stops.at(-1)}`);if(S.view==='main')render()}
+function turn(){if(S.adhoc){const m=S.adhoc;S.adhoc=null;S.nonstop=false;log(m==='cil'?'Jízda na cíl ukončena':'Posilový spoj ukončen');if(S.shift){const T=shiftTrips(S.shift);S.ti=Math.min(nextTripIdx(T),T.length-1);setTrip();log(`Návrat na kurz ${S.shift}: ${S.kind?KN[S.kind]:'linka '+S.line}, ${S.stops[0]} ${hm(S.dep)}`);if(S.view==='main')render();return}S.line=null;S.stops=[];S.phase='';S.view='main';render();return}
+ const T=shiftTrips(S.shift);if(S.ti+1>=T.length){log('Konec kurzu '+S.shift);S.phase='end';setTimeout(()=>{if(!S.drv||S.phase!=='end')return;log('Odhlášen řidič '+S.drv+' (konec kurzu)');S.drv='';S.line=null;S.phase='';S.sign=null;S.autoSign=false;S.kind='';S.inp='';S.view='login';render()},5000);return render()}S.ti++;setTrip();log(`Další spoj kurzu ${S.shift}: ${S.kind?KN[S.kind]:'linka '+S.line}, ${S.stops[0]} ${hm(S.dep)} → ${S.stops.at(-1)}`);if(S.view==='main')render()}
 function incoming(x){S.msgs.push({id:Date.now(),t:hm(Date.now()),x,in:true,ack:false});log('Zpráva od dispečinku');if(S.view==='main')banner('Nová zpráva – otevřete Dispečink.');else render()}
 function send(x,reply){S.msgs.push({id:Date.now(),t:hm(Date.now()),x,in:false});log('Odesláno: '+x);setTimeout(()=>incoming(reply),2000)}
 function act(a){
  if(a==='up'){if(S.line&&S.idx>0&&S.phase!=='wait'){S.idx--;S.phase='stop';S.arr=Date.now();ev('scroll');log('Ruční posun zpět: '+S.stops[S.idx])}}
- else if(a==='manual'){S.manual=!S.manual;log(S.manual?'Přepínání zastávek: ručně (šipky ▲▼)':'Přepínání zastávek: automaticky');banner(S.manual?'Zastávky přepínáš ručně šipkami ▲ ▼':'Zastávky se přepínají automaticky')}
+ else if(a==='manual'){S.manual=!S.manual;log(S.manual?'Přepínání zastávek: ručně (šipky ▲▼)':'Přepínání zastávek: automaticky');render()}
  else if(a==='down'&&S.manual){if(!S.line)return;ev('scroll');if(S.phase==='wait'){if(!S.armed){S.armed=true;S.lastWarn=0;audio();log('Odjezd potvrzen šipkou')}log('Ruční odjezd z '+S.stops[0]);go();return}if(S.phase==='stop'){log('Ruční odjezd z '+S.stops[S.idx]);depart();return}if(S.phase==='drive'){if(!S.near){S.near=true;{const pp=nearParts();sayParts(pp);log('Hlášení: '+pp.map(x=>x[0]).join(' '))}}log('Ruční příjezd: '+S.stops[S.idx]);arrive(true);return}}
  else if(a==='down'){if(S.line&&S.phase==='wait'&&S.armed){ev('scroll');log('Ruční odjezd před zvonkem');go();return}
  if(S.line&&S.phase!=='wait'&&(S.phase==='drive'||S.idx<S.stops.length-1)){ev('scroll');if(S.phase!=='drive')S.idx++;log('Ruční posun vpřed: '+S.stops[S.idx]);arrive(true);return}}
@@ -999,7 +999,7 @@ function act(a){
  else if(a==='card')drvLogin(1)
  else if(a==='svcno'){S.pend=null;S.view='svc'}
  else if(a==='svcyes'){const P=S.pend;S.shift=P.name;S.ti=P.ti;S.por=P.name.slice(-2);S.svcRaw=P.raw;setTrip();if(P.start){S.stops=S.stops.slice(P.start);S.tmin=S.tmin.slice(P.start);S.rq=S.rq.slice(P.start);S.dep=plan(0)}S.pend=null;S.view='main';ev('svc');log(`Kurz ${P.name}: linka ${S.line}, ${S.stops[0]} ${hm(S.dep)} → ${S.stops.at(-1)}`)}
- else if(a==='nonstop'){if(S.shift&&!S.adhoc)return banner('Jízda na cíl je při jízdě na kurzu zablokovaná.');if(!S.nonstop){S.lmode='cil';S.inp='';S.err='';S.view='linin';return render()}if(!S.line||S.phase==='end')return banner('Jízdu na cíl lze zapnout jen během spoje.');S.nonstop=!S.nonstop;const dst=S.stops.at(-1);if(S.nonstop){log('Jízda na cíl zapnuta – bez zastavení do '+dst);sayParts([[`Vůz jede bez zastavení do zastávky ${dst}.`,true]]);return banner('Jízda na cíl: vůz nezastavuje do zastávky '+dst)}else{log('Jízda na cíl vypnuta');return banner('Jízda na cíl vypnuta – vůz zastavuje na zastávkách')}}
+ else if(a==='nonstop'){if(S.shift&&!S.adhoc)return banner('Jízda na cíl je při jízdě na kurzu zablokovaná.');if(!S.nonstop){S.lmode='cil';S.inp='';S.err='';S.view='linin';return render()}if(!S.line||S.phase==='end')return banner('Jízdu na cíl lze zapnout jen během spoje.');S.nonstop=!S.nonstop;const dst=S.stops.at(-1);if(S.nonstop){log('Jízda na cíl zapnuta – bez zastavení do '+dst);sayParts([[`Vůz jede bez zastavení do zastávky ${dst}.`,true]]);return render()}else{log('Jízda na cíl vypnuta');return render()}}
  else if(a==='extra'){S.lmode='posil';S.inp='';S.err='';S.view='linin';return render()}
  else if(a==='turn'){if(S.line&&(S.phase==='end'||S.phase==='wait')){turn();S.view='main'}else return banner('Cíl lze změnit jen na konečné.')}
  else if(a==='cdoff'){S.cdOff=!S.cdOff;S.view='main';log(S.cdOff?'Odpočet skryt':'Odpočet zobrazen')}
@@ -1018,7 +1018,7 @@ scr.addEventListener('click',e=>{
  else if(d.odk){S.odk=+d.odk;log(ODKL[S.odk]);if(S.done.has('odkOn')&&S.odk===0)ev('odk');if(S.odk)S.done.add('odkOn');S.view='main';render()}
  else if(d.hav){const x=HAV[d.hav];S.view='main';send('Havárie: '+x,`Přijato „${x}“. Zastavte na bezpečném místě, dispečer volá.`);render()}
  else if(d.opr){const x=OPR[d.opr];ev('opr');S.view='main';send('Opravenka: '+x,`Závada „${x}“ zapsána, předejte vůz po návratu do vozovny.`);render()}
- else if(d.dopl){const x=DOPL[d.dopl];ev('dopl');sayParts([[x+'.',true]]);log('Doplňkové hlášení: '+x);S.view='main';banner('Hlášení: '+x)}
+ else if(d.dopl){const x=DOPL[d.dopl];ev('dopl');sayParts([[x+'.',true]]);log('Doplňkové hlášení: '+x);S.view='main';render()}
  else if(d.code){ev('sent');send(DISP[d.code],`Přijato „${DISP[d.code]}“. Pokračujte podle pokynů.`);render()}
  else if(d.ack){const m=S.msgs.find(m=>m.id==d.ack);if(m){m.ack=true;ev('ack');log('Zpráva potvrzena');render()}}
  else if(d.sign){const k=+d.sign;S.sign=k<0?null:k;log(k<0?'Nápisy: normální (linka a cíl)':'Nápis na panely: '+SIGNS[k].replace('|',' / '));S.view='main';render()}
