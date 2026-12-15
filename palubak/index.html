@@ -762,7 +762,7 @@ const DOPL=['Prosíme, uvolněte prostor u dveří','Prosíme, držte se za jíz
 const ODKL=['Bez odklonu','Odklon – uzavírka Palackého','Odklon – výluka Hlavní nádraží'];
 const TASKS=[
  {t:'Zahájení směny',it:[['login','Přihlaste se osobním číslem'],['svc','Služba → Zadání služby (linka a pořadí)'],['dep','Na výchozí zastávce stiskněte Odjezd'],['bell','Zvonek před odjezdem a vyjetí']]},
- {t:'Jízda po trase',it:[['scroll','Ručně posuňte zastávku šipkami ▲ ▼'],['odk','Nastavte a zrušte odklon'],['dopl','Menu → Doplňkové hlášení']]},
+ {t:'Jízda po trase',it:[['scroll','Ručně posuňte zastávku šipkami ▲ ▼'],['dopl','Menu → Doplňkové hlášení']]},
  {t:'Dispečink a závady',it:[['sent','Odešlete zprávu dispečinku'],['ack','Potvrďte zprávu od dispečinku'],['opr','Menu → Opravenka: nahlaste závadu']]},
  {t:'Konec směny',it:[['end','Dojeďte na konečnou'],['out','Služba → Odhlášení řidiče']]}
 ];
@@ -873,7 +873,7 @@ function main(){
  }else{h+=`<div class="redbar">ZVOLTE REŽIM JÍZDY</div><div class="rows"></div>`+tiles(false,true);return h+(S.banner?`<div class="ban">${S.banner}</div>`:'')}
  const un=S.msgs.filter(m=>m.in&&!m.ack).length,wait=S.line&&S.phase==='wait',early=S.phase==='stop'&&plan(S.idx)>Date.now();
  h+=`<div class="tl">
- <button data-a="up" class="${S.line&&(S.idx>0||S.armed||S.phase!=='wait')?'':'g'}" aria-label="Posun o zastávku zpět">▲</button><button data-go="odk" class="${S.odk?'on':''}">Odklon</button><button data-go="svc">Služba</button><button data-go="alarm" class="${S.alarm?'on':''}">Budík</button><button data-a="sale" class="${S.phase==='wait'&&!S.armed?'g':''}">Prodej</button>
+ <button data-a="up" class="${S.line&&(S.idx>0||S.armed||S.phase!=='wait')?'':'g'}" aria-label="Posun o zastávku zpět">▲</button><button class="g">Odklon</button><button data-go="svc">Služba</button><button data-go="alarm" class="${S.alarm?'on':''}">Budík</button><button data-a="sale" class="${S.phase==='wait'&&!S.armed?'g':''}">Prodej</button>
  ${wait&&!S.armed?`<button data-a="dep">Odjezd</button>`:'<button data-a="down" aria-label="Posun o zastávku vpřed">▼</button>'}<button data-go="hav">Havárie</button><button class="${S.shift&&!S.adhoc?'g':S.nonstop?'on':''}" data-a="nonstop">Jízda na cíl</button><button data-go="disp">Dispečink${un?`<span class="badge">${un}</span>`:''}</button><button data-go="menu">Menu</button></div>`;
  return h+(S.banner?`<div class="ban">${S.banner}</div>`:'');
 }
