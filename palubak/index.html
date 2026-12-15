@@ -461,12 +461,7 @@ h1{font:700 clamp(28px,4vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6
 .vzk .zveh{overflow:hidden}.vzk .zveh>div{font-size:11px}.vzk .zvv{width:150px!important}.vzk .zvb{width:34px!important}
 .vzk .ztbimg{width:176px;display:block}.vzk .zbusimg{width:172px;display:block}.vzk .zlogoimg{width:100%;height:auto;max-height:92px;object-fit:contain;display:block;margin:2px auto 0}.vzk.zwe .zkd{background:#f2c230!important;color:#8e1b1b!important}.vzk.zwe .zsv{background:#b5122b!important;color:#fff!important}.vzk.zwe .zpp span,.vzk.zwe .zpp b{background:#f2c230!important}@media print{.vzk{break-after:page;page-break-after:always;box-shadow:none!important;margin:0 auto}}
 .dplimg,.logo.dpl{filter:grayscale(1) brightness(1.15) contrast(.75);opacity:.75}.dplimg{object-fit:contain;display:block;margin-left:auto;margin-right:auto}.plogo.dplimg{height:auto;max-height:9cqw}.wbus.dplimg{max-height:24cqw}
-.plin i.t,.spb i.t,.sxr i.t{border-radius:50%!important}
-.lcdw2 .wide .wl>.lcd .it.first .plin i{width:auto!important;min-width:3.4cqw!important;height:3.4cqw!important;font-size:2cqw!important;padding:0 .4cqw!important}
-.lcdw2 .wide .wl>.lcd .it.first .plin i.t{width:3.4cqw!important;padding:0!important}
-.lcd .lnum.t,.spn.t{border-radius:0!important}
-.lcd .lnum.t{width:auto!important;height:auto!important;min-width:9cqw!important;padding:1cqw .8cqw!important;font-size:5.4cqw!important}
-.spn.t{width:14cqw!important;height:13cqw!important}
+/* okénko zpoždění podle skutečného panelu */
 .sdl{padding:3.6cqw 0 4.4cqw!important;background:#f7b800!important}
 .sdl small{color:#7a6420!important}
 .sdl b{color:#2e2a1c!important;font-weight:600!important}
@@ -1242,7 +1237,7 @@ function lcdRender(el,noX){
  const mid=showX?`<div class="mid nofoot"><div class="blue xmode">${first}<div class="xp"><div class="xph"><b>nejbližší možnost přestupu:</b></div><div class="xpg">${xf.map(r=>`<div class="xpr"><span class="xl ${r.t}">${r.n}</span><span class="d">${r.d}</span><span class="pl">${r.pl}</span><span class="m">${xMin(r.s)}</span></div>`).join('')}</div></div></div></div>`
   :i0===last&&S.phase!=='wait'?`<div class="mid nofoot"><div class="blue endl tm">${first}<div class="ktm"><span class="ktmi"><svg viewBox="0 0 24 24" fill="none" stroke="#1673b4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H13"/><path d="M10 12h10.5M17 8.5l3.5 3.5-3.5 3.5"/></svg></span><div class="ktx"><b class="k1">Konečná zastávka</b><span class="k2">Vystupte, prosím.</span><i>Terminus – please leave the vehicle</i><hr><span class="k3">Děkujeme a na shledanou.</span><i>Thank you and goodbye</i></div></div></div></div>`
   :`<div class="mid"><div class="blue${list.includes(last)?' endl':''}">${first}${rows}</div><div class="foot${!list.includes(last)?' hd':''}"><small>směr / <i>destination</i></small><b>${dispDest()}</b></div></div>`;
- const rc=showX?`<div class="rc xr2"><span class="zu"><i><small>úsek</small>${S.idx+1}</i><i><small>zóna</small>${ZONE2.includes(st[i0])?2:1}</i></span><span></span></div>`:`<div class="rc"><span class="zu"><i><small>úsek</small>${S.idx+1}</i><i><small>zóna</small>${ZONE2.includes(st[i0])?2:1}</i></span>${list.slice(1).map(i=>`<span>${ZONE2.includes(st[i])?2:1}</span>`).join('')}<span class="ft"></span></div>`;
+ const rc=showX?`<div class="rc xr2"><span class="zu"><i><small>úsek</small>${S.idx+1}</i><i><small>pásmo</small>${ZONE2.includes(st[i0])?2:1}</i></span><span></span></div>`:`<div class="rc"><span class="zu"><i><small>úsek</small>${S.idx+1}</i><i><small>pásmo</small>${ZONE2.includes(st[i0])?2:1}</i></span>${list.slice(1).map(i=>`<span>${ZONE2.includes(st[i])?2:1}</span>`).join('')}<span class="ft"></span></div>`;
  const lateM=(S.phase==='end'||(S.phase==='wait'&&!S.armed&&Date.now()<plan(0)))?0:Math.max(0,Math.floor((Date.now()-plan(S.idx))/60000));
  const dly=lateM?`<div class="ldly y"><small>aktuální<br>zpoždění</small><b>${lateM} ${lateM===1?'minuta':lateM<5?'minuty':'minut'}</b></div>`:'';
  el.innerHTML=`<div class="lc"><span class="lnum ${TROL.includes(String(S.line))?'t':'b'}">${sj?'701':S.line}</span>${dly}${tm}</div>${mid}${rc}`;
