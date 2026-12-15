@@ -860,8 +860,8 @@ function main(){
  let h='';
  if(S.line){
   h+=`<div class="cur"><b>${S.rq[S.idx]?HAND:''}${S.stops[S.idx]}</b><span>${hm(plan(S.idx))}</span>${cdBox()}</div>`;
-  const nx=[1,2,3].map(o=>S.idx+o).filter(i=>i<S.stops.length);
-  let rw=nx.map(i=>`<div class="rw"><b>${S.rq[i]?HAND:''}${S.stops[i]}</b><span>${hm(plan(i))}</span></div>`);
+  const nx=[1,2,3].map(o=>S.idx+o);
+  let rw=nx.map(i=>i<S.stops.length?`<div class="rw"><b>${S.rq[i]?HAND:''}${S.stops[i]}</b><span>${hm(plan(i))}</span></div>`:`<div class="rw"><b></b><span></span></div>`);
   h+=`<div class="rows">${rw.join('')}</div>`;
   h+=`<div class="ln"><span class="n">${S.kind||S.sign!=null?'701':S.line}</span><span class="d">${S.kind?'služební jízda':S.stops.at(-1)+(S.odk?' · odklon':'')}</span><span>${hm(plan(S.stops.length-1))}</span></div>`;
  }else{h+=`<div class="redbar">ZVOLTE REŽIM JÍZDY</div><div class="rows"></div>`+tiles(false,true);return h+(S.banner?`<div class="ban">${S.banner}</div>`:'')}
