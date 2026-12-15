@@ -1041,7 +1041,7 @@ setInterval(()=>{const c=$('clk');if(c)c.textContent=hms(new Date());const n=Dat
  if(S.alarm&&n>=S.alarm){S.alarm=0;audio();ding();setTimeout(ding,1500);log('Budík');S.saver=false;S.view='main';banner('Budík – konec pauzy')}
  if(S.line&&window.ROLE!=='mon'){
   if(S.phase==='wait'){if(!S.armed&&S.line&&n>=S.dep-60000){const t=n<S.dep-30000?-60:n<S.dep?-30:Math.floor((n-S.dep)/10000)*10,k=S.dep+'|'+t;if(S.warnK!==k&&(t>=0||n-(S.dep+t*1000)<5000)){S.warnK=k;buzz();log(t<0?`Upozornění: odjezd za ${t===-60?'1 min':'30 s'} – nestisknuto Odjezd`:t===0?'Upozornění: čas odjezdu – nestisknuto Odjezd':`Upozornění: ${t} s po čase odjezdu – nestisknuto Odjezd`)}}if(S.armed&&!S.rang&&n>=S.dep-BELL*1000)ring();if(!S.manual&&S.armed&&n>=S.dep)go()}
-  else if(S.phase==='drive'){if(S.pressAt&&n>=S.pressAt)press();if(!S.near&&n>=S.arrAt-15000){S.near=true;if(!(S.nonstop&&S.idx<S.stops.length-1)){const pp=nearParts();sayParts(pp);log('Hlášení: '+pp.map(x=>x[0]).join(' '))}}if(!S.manual&&n>=S.arrAt)arrive()}
+  else if(S.phase==='drive'){if(!S.manual&&S.pressAt&&n>=S.pressAt)press();if(!S.manual&&!S.near&&n>=S.arrAt-15000){S.near=true;if(!(S.nonstop&&S.idx<S.stops.length-1)){const pp=nearParts();sayParts(pp);log('Hlášení: '+pp.map(x=>x[0]).join(' '))}}if(!S.manual&&n>=S.arrAt)arrive()}
   else if(!S.manual&&S.phase==='stop'&&n>=plan(S.idx)&&n-S.arr>=7000)depart();
   if(S.view==='main'&&!S.banner&&!S.saver)render()}},1000);
 $('reset').addEventListener('click',init);
