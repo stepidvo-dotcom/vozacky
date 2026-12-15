@@ -869,11 +869,11 @@ function main(){
   const nx=[1,2,3].map(o=>S.idx+o);
   let rw=nx.map(i=>i<S.stops.length?`<div class="rw"><b>${S.rq[i]?HAND:''}${S.stops[i]}</b><span>${hm(plan(i))}</span></div>`:`<div class="rw"><b></b><span></span></div>`);
   h+=`<div class="rows">${rw.join('')}</div>`;
-  h+=`<div class="ln"><span class="n">${S.kind||S.sign!=null?'701':S.line}</span><span class="d">${S.kind?'služební jízda':S.stops.at(-1)+(S.odk?' · odklon':'')}</span><span>${hm(plan(S.stops.length-1))}</span></div>`;
+  h+=`<div class="ln"><span class="n">${S.kind||S.sign!=null?'701':S.line}</span><span class="d">${S.kind?'služební jízda':S.stops.at(-1)}</span><span>${hm(plan(S.stops.length-1))}</span></div>`;
  }else{h+=`<div class="redbar">ZVOLTE REŽIM JÍZDY</div><div class="rows"></div>`+tiles(false,true);return h+(S.banner?`<div class="ban">${S.banner}</div>`:'')}
  const un=S.msgs.filter(m=>m.in&&!m.ack).length,wait=S.line&&S.phase==='wait',early=S.phase==='stop'&&plan(S.idx)>Date.now();
  h+=`<div class="tl">
- <button data-a="up" class="${S.line&&(S.idx>0||S.armed||S.phase!=='wait')?'':'g'}" aria-label="Posun o zastávku zpět">▲</button><button class="g">Odklon</button><button data-go="svc">Služba</button><button data-go="alarm" class="${S.alarm?'on':''}">Budík</button><button data-a="sale" class="${S.phase==='wait'&&!S.armed?'g':''}">Prodej</button>
+ <button data-a="up" class="${S.line&&(S.idx>0||S.armed||S.phase!=='wait')?'':'g'}" aria-label="Posun o zastávku zpět">▲</button><button data-a="odk" class="${S.line?(S.odk?'on':''):'g'}">Odklon</button><button data-go="svc">Služba</button><button data-go="alarm" class="${S.alarm?'on':''}">Budík</button><button data-a="sale" class="${S.phase==='wait'&&!S.armed?'g':''}">Prodej</button>
  ${wait&&!S.armed?`<button data-a="dep">Odjezd</button>`:'<button data-a="down" aria-label="Posun o zastávku vpřed">▼</button>'}<button data-go="hav">Havárie</button><button class="${S.shift&&!S.adhoc?'g':S.nonstop?'on':''}" data-a="nonstop">Jízda na cíl</button><button data-go="disp">Dispečink${un?`<span class="badge">${un}</span>`:''}</button><button data-go="menu">Menu</button></div>`;
  return h+(S.banner?`<div class="ban">${S.banner}</div>`:'');
 }
@@ -983,7 +983,8 @@ function incoming(x){S.msgs.push({id:Date.now(),t:hm(Date.now()),x,in:true,ack:f
 function send(x,reply){S.msgs.push({id:Date.now(),t:hm(Date.now()),x,in:false});log('Odesláno: '+x);setTimeout(()=>incoming(reply),2000)}
 function act(a){
  if(a==='up'){if(S.line&&S.idx>0&&S.phase!=='wait'){S.idx--;S.phase='stop';S.arr=Date.now();ev('scroll');log('Ruční posun zpět: '+S.stops[S.idx])}}
- else if(a==='manual'){S.manual=!S.manual;log(S.manual?'Přepínání zastávek: ručně (šipky ▲▼)':'Přepínání zastávek: automaticky');render()}
+ else if(a==='odk'){if(!S.line)return;if(!S.odk){S.odk=1;S.odkMan=!!S.manual;S.manual=true;log('Odklon zapnut – vůz nejede po trase, zastávky ručně ▲▼')}else{S.odk=0;S.manual=!!S.odkMan;log('Odklon vypnut – vůz jede po trase')}render()}
+  else if(a==='manual'){S.manual=!S.manual;log(S.manual?'Přepínání zastávek: ručně (šipky ▲▼)':'Přepínání zastávek: automaticky');render()}
  else if(a==='down'&&S.manual){if(!S.line)return;ev('scroll');if(S.phase==='wait'){if(!S.armed){S.armed=true;S.lastWarn=0;audio();log('Odjezd potvrzen šipkou')}log('Ruční odjezd z '+S.stops[0]);go();return}if(S.phase==='stop'){log('Ruční odjezd z '+S.stops[S.idx]);depart();return}if(S.phase==='drive'){if(!S.near){S.near=true;{const pp=nearParts();sayParts(pp);log('Hlášení: '+pp.map(x=>x[0]).join(' '))}}log('Ruční příjezd: '+S.stops[S.idx]);arrive(true);return}}
  else if(a==='down'){if(S.line&&S.phase==='wait'&&S.armed){ev('scroll');log('Ruční odjezd před zvonkem');go();return}
  if(S.line&&S.phase!=='wait'&&(S.phase==='drive'||S.idx<S.stops.length-1)){ev('scroll');if(S.phase!=='drive')S.idx++;log('Ruční posun vpřed: '+S.stops[S.idx]);arrive(true);return}}
@@ -1362,12 +1363,12 @@ function signTick(){
   ledRender(F,big);ledRender(Sd,big);ledRender(Rr,(set,C,R)=>{const LR=DPLED16,x0=Math.floor((C-LR[0].length)/2),y0=Math.floor((R-LR.length)/2);LR.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==='#')set(x0+x,y0+y)})});return}
  const shown=S&&S.line&&(S.phase!=='wait'||S.armed);
  if(!shown){[F,Sd,Rr].forEach(c=>ledRender(c,()=>{}));return}
- const st=S.stops,SD=signDestName(),sn=SNAME(SD),dest=sn[0].toUpperCase(),vx0=[...odkX(st),...viaX(st)],vv=vx0,vs=vx0.length?vx0:via(st.slice(Math.max(0,(S.idx||0)-(S.phase==='drive'?0:0))),3),k=Math.floor(Date.now()/3000),vS=S.odk?'odklon':vs.length?vs[k%vs.length]:'',v=S.odk?'odklon':vv.length?vv[k%vv.length]:'',dS=(SIDEN[SD]||sn[0]).toUpperCase();
+ const st=S.stops,SD=signDestName(),sn=SNAME(SD),dest=sn[0].toUpperCase(),vx0=[...odkX(st),...viaX(st)],vv=vx0,vs=vx0.length?vx0:via(st.slice(Math.max(0,(S.idx||0)-(S.phase==='drive'?0:0))),3),k=Math.floor(Date.now()/3000),vS=S.odk?'Jede odklonem':vs.length?vs[k%vs.length]:'',v=S.odk?'Jede odklonem':vv.length?vv[k%vv.length]:'',dS=(SIDEN[SD]||sn[0]).toUpperCase();
  const two=(set,C,R,noVia,side)=>{const v2=noVia?'':side?vS:v;const isO=!!v2&&(S.odk||odkX(st).includes(v2));const ln=String(S.line),ns=tw(ln,3,1)+6<=C*.25?3:2,nw=tw(ln,ns,1);
   tdraw(set,ln,2+Math.max(0,Math.floor((C*.2-nw)/2)),Math.floor((R-7*ns)/2),ns,2,8,1);
   const x0=Math.max(Math.round(C*.2),nw+6),av=C-x0-2,cx=t=>x0+Math.max(0,Math.floor((av-t)/2));
   if(v2){let ds=tw(dS,2,1)<=av?2:1;if(ds===2)tdraw(set,dS,cx(tw(dS,2,1)),0,2,0,9,1);else tdrawM(set,dS,cx(tw(dS,1,1)),1,1,1,yMap2);
-   const vt=S.odk?'odklon':v2;
+   const vt=S.odk?'Jede odklonem':v2;
    {const ty=Math.min(ds===2?21:20,R-11),tx=cx(tw(vt,1,1));if(S.odk||odkX(st).includes(vt)){const ty2=Math.max(ty,R-10),tm=new Set();tdraw((x,y)=>tm.add(x+','+y),vt,tx,ty2,1,0,10,1);const w=tw(vt,1,1);for(let y=ty2;y<=Math.min(R-1,ty2+9);y++)for(let x=x0-1;x<C;x++)if(!tm.has(x+','+y))set(x,y)}else tdraw(set,vt,tx,ty,1,0,10,1)}}
   else{let ds=tw(dS,3,1)<=av&&30<=R?3:tw(dS,2,1)<=av?2:1;if(ds>1)tdraw(set,dS,cx(tw(dS,ds,1)),Math.floor((R-10*ds)/2),ds,0,9,1);else tdrawF(set,dS,cx(tw(dS,1,1)),Math.max(0,Math.floor((R-28)/2)),1,1)}};
  ledRender(F,vx0.length&&!S.odk?two:front);ledRender(Sd,(s,C,R)=>two(s,C,R,false,true));
