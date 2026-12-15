@@ -464,7 +464,10 @@ h1{font:700 clamp(28px,4vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6
 .plin i.t,.spb i.t,.sxr i.t{border-radius:50%!important}
 .lcdw2 .wide .wl>.lcd .it.first .plin i{width:auto!important;min-width:3.4cqw!important;height:3.4cqw!important;font-size:2cqw!important;padding:0 .4cqw!important}
 .lcdw2 .wide .wl>.lcd .it.first .plin i.t{width:3.4cqw!important;padding:0!important}
-.sdl{padding:5.5cqw 0 7cqw!important;background:#f7b800!important}
+.lcd .lnum.t,.spn.t{border-radius:0!important}
+.lcd .lnum.t{width:auto!important;height:auto!important;min-width:9cqw!important;padding:1cqw .8cqw!important;font-size:5.4cqw!important}
+.spn.t{width:14cqw!important;height:13cqw!important}
+.sdl{padding:3.6cqw 0 4.4cqw!important;background:#f7b800!important}
 .sdl small{color:#7a6420!important}
 .sdl b{color:#2e2a1c!important;font-weight:600!important}
 .lcdw2 .wide .wl>.lcd .ldly{align-self:stretch;min-width:0!important;margin:2cqw 0 0!important;padding:3cqw .6cqw!important;border-radius:0!important;justify-content:center;gap:1cqw;min-height:15cqw;background:#f7b800!important}
@@ -1220,7 +1223,7 @@ function xferAll(stop){if(isWE())return xferWE(stop);const si=TT.names.indexOf(s
  for(const[ln,dirs]of Object.entries(TT.lines)){if(ln===String(S.line))continue;dirs.forEach((D,di)=>{const k=D.st.indexOf(si);if(k<0)return;for(const t of D.tr){const o=TT.pats[t[0]][k];if(o<0)continue;const dep=t[1]+o,dl=xDly(ln+'/'+di+'/'+dep),s=(dep+dl)*60-now;if(s<=-30||s>3600)continue;let last=-1;TT.pats[t[0]].forEach((x,q)=>{if(x>=0)last=q});if(last===k)continue;const dst=TT.names[D.st[last]],key=ln+'|'+dst;(best[key]=best[key]||[]).push({n:ln,d:dst,t:TROL.includes(ln)?'t':'',pl:platAt(stop,ln,TT.names[D.st[k+1]],di),dl,s})}})}
  return xPick(Object.values(best).flatMap(v=>v.sort((a,b)=>a.s-b.s).filter((r,i,a)=>!i||r.s!==a[i-1].s).slice(0,2).map((r,i)=>(r.k=i,r))),6)}
 function xPick(a,n){const b=a.slice().sort((x,y)=>x.s-y.s),seen=new Set(),t0=[],t1=[],t2=[];for(const r of b){if(r.k)t2.push(r);else if(!seen.has(r.n)){seen.add(r.n);t0.push(r)}else t1.push(r)}return t0.concat(t1,t2).slice(0,n).sort((x,y)=>x.s-y.s)}
-const xMin=s=>s<=0?'odjíždí':s<=30?'&lt;1 min':Math.max(1,Math.round(s/60))+' min';
+const xMin=s=>s<=30?'&lt;1 min':Math.max(1,Math.round(s/60))+' min';
 function lcdRender(el,noX){
  if(!el)return;const now=new Date(),tm=`<div class="ltime">${['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'][now.getDay()]}<br>${now.getDate()}.${now.getMonth()+1}.${now.getFullYear()}<b>${hm(now)}</b><img class="plogo dplimg" src="${DPLG}" alt="DPMP"></div>`;
  el.classList.toggle('loff',!S.drv);if(!S.drv){if(el.innerHTML)el.innerHTML='';return}
