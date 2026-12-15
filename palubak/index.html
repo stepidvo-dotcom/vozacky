@@ -1325,13 +1325,14 @@ function tdraw(set,t,x,y,s,r0,r1,bd){const e=bd?1:0;[...t].forEach(ch=>{const g=
 
 function ledRender(cv,fill){
  const C=+cv.dataset.c,R=+cv.dataset.r,cw=cv.clientWidth;if(!cw)return;
- const M=new Uint8Array(C*R),set=(x,y)=>{if(x>=0&&y>=0&&x<C&&y<R)M[y*C+x]=1};fill(set,C,R);
+ const M=new Uint8Array(C*R),set=(x,y,c)=>{if(x>=0&&y>=0&&x<C&&y<R)M[y*C+x]=c||1};fill(set,C,R);
  const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(cw*dpr),pitch=W/C,H=Math.round(pitch*R);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.height=(H/dpr)+'px';
  const g=cv.getContext('2d');g.fillStyle='#050605';g.fillRect(0,0,W,H);const r=pitch*.4;
  g.fillStyle='#1a1207';for(let k=0;k<C*R;k++)if(!M[k]){g.beginPath();g.arc((k%C+.5)*pitch,(Math.floor(k/C)+.5)*pitch,r*.8,0,6.2832);g.fill()}
  g.save();g.shadowColor='rgba(255,160,30,.55)';g.shadowBlur=pitch*.7;g.fillStyle='#ffb020';
- for(let k=0;k<C*R;k++)if(M[k]){g.beginPath();g.arc((k%C+.5)*pitch,(Math.floor(k/C)+.5)*pitch,r,0,6.2832);g.fill()}
+ for(let k=0;k<C*R;k++)if(M[k]===1){g.beginPath();g.arc((k%C+.5)*pitch,(Math.floor(k/C)+.5)*pitch,r,0,6.2832);g.fill()}
+ g.shadowColor='rgba(255,255,255,.5)';g.fillStyle='#f4f6f8';for(let k=0;k<C*R;k++)if(M[k]===2){g.beginPath();g.arc((k%C+.5)*pitch,(Math.floor(k/C)+.5)*pitch,r,0,6.2832);g.fill()}
  g.restore();
 }
 /* velké písmo pro přední panel: diakritika 2 řádky, tělo písmene 3× */
@@ -1345,12 +1346,12 @@ function tdrawM(set,t,x,y0,sx,bd,map){const e=bd?1:0;[...t].forEach(ch=>{const g
 const yMap2=gy=>gy<2?[gy,1]:gy<=8?[3+(gy-2)*2,2]:[17+(gy-9),1],yMap1=gy=>[gy,1];
 function front(set,C,R){const sn=SNAME(signDestName());if(sn[1])return front2(set,C,R,sn);const ln=String(S.line),dest=sn[0].toUpperCase(),y0=Math.max(0,Math.floor((R-28)/2));
  let ls=3;while(ls>1&&tw(ln,ls,1)>C*.26)ls--;const lw=tw(ln,ls,1),la=Math.max(lw+8,Math.round(C*.19));
- tdrawF(set,ln,Math.floor((la-lw)/2),y0,ls,1);
+ tdrawF((x,y)=>set(x,y,2),ln,Math.floor((la-lw)/2),y0,ls,1);
  const x0=la+2,av=C-x0-1;let o=[[2,1],[2,0],[1,1],[1,0]].find(([sx,b])=>tw(dest,sx,b)<=av)||[1,0];
  const w=tw(dest,o[0],o[1]);tdrawF(set,dest,x0+Math.max(0,Math.floor((av-w)/2)),y0,o[0],o[1])}
 function front2(set,C,R,sn){const ln=String(S.line),a=sn[0].toUpperCase(),b=sn[1].toUpperCase(),y0=Math.max(0,Math.floor((R-28)/2));
  let ls=3;while(ls>1&&tw(ln,ls,1)>C*.26)ls--;const lw=tw(ln,ls,1),la=Math.max(lw+8,Math.round(C*.19));
- tdrawF(set,ln,Math.floor((la-lw)/2),y0,ls,1);
+ tdrawF((x,y)=>set(x,y,2),ln,Math.floor((la-lw)/2),y0,ls,1);
  const x0=la+2,av=C-x0-1;let oa=[[2,1],[2,0],[1,1],[1,0]].find(([sx,bd])=>tw(a,sx,bd)<=av)||[1,0];
  const wa=tw(a,oa[0],oa[1]),wb=tw(b,1,1);
  tdrawM(set,a,x0+Math.max(0,Math.floor((av-wa)/2)),y0,oa[0],oa[1],yMap2);
@@ -1366,9 +1367,9 @@ function signTick(){
   ledRender(F,big);ledRender(Sd,big);ledRender(Rr,(set,C,R)=>{const LR=DPLED16,x0=Math.floor((C-LR[0].length)/2),y0=Math.floor((R-LR.length)/2);LR.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==='#')set(x0+x,y0+y)})});return}
  const shown=S&&S.line&&(S.phase!=='wait'||S.armed);
  if(!shown){[F,Sd,Rr].forEach(c=>ledRender(c,()=>{}));return}
- const st=S.stops,SD=signDestName(),sn=SNAME(SD),dest=sn[0].toUpperCase(),vx0=[...odkX(st),...viaX(st)],vv=vx0,vs=vx0.length?vx0:via(st.slice(Math.max(0,(S.idx||0)-(S.phase==='drive'?0:0))),3),k=Math.floor(Date.now()/3000),vS=S.odk?'Jede odklonem':vs.length?vs[k%vs.length]:'',v=S.odk?'Jede odklonem':vv.length?vv[k%vv.length]:'',dS=(SIDEN[SD]||sn[0]).toUpperCase();
+ const st=S.stops,SD=signDestName(),sn=SNAME(SD),dest=sn[0].toUpperCase(),vx0=[...odkX(st),...viaX(st)],vv=vx0,vs=vx0.length?vx0:(()=>{const from=S.phase==='drive'?(S.idx||0):(S.idx||0)+1,mid=st.slice(from,-1);const fix=via(st,3).filter(x=>st.indexOf(x,from)>=from&&st.indexOf(x,from)<st.length-1);return fix.length?fix:mid.slice(-2)})(),k=Math.floor(Date.now()/3000),vS=S.odk?'Jede odklonem':vs.length?vs[k%vs.length]:'',v=S.odk?'Jede odklonem':vv.length?vv[k%vv.length]:'',dS=(SIDEN[SD]||sn[0]).toUpperCase();
  const two=(set,C,R,noVia,side)=>{const v2=noVia?'':side?vS:v;const isO=!!v2&&(S.odk||odkX(st).includes(v2));const ln=String(S.line),ns=tw(ln,3,1)+6<=C*.25?3:2,nw=tw(ln,ns,1);
-  tdraw(set,ln,2+Math.max(0,Math.floor((C*.2-nw)/2)),Math.floor((R-7*ns)/2),ns,2,8,1);
+  tdraw((x,y)=>set(x,y,2),ln,2+Math.max(0,Math.floor((C*.2-nw)/2)),Math.floor((R-7*ns)/2),ns,2,8,1);
   const x0=Math.max(Math.round(C*.2),nw+6),av=C-x0-2,cx=t=>x0+Math.max(0,Math.floor((av-t)/2));
   if(v2){let ds=tw(dS,2,1)<=av?2:1;if(ds===2)tdraw(set,dS,cx(tw(dS,2,1)),0,2,0,9,1);else tdrawM(set,dS,cx(tw(dS,1,1)),1,1,1,yMap2);
    const vt=S.odk?'Jede odklonem':v2;
@@ -1376,7 +1377,7 @@ function signTick(){
   else{let ds=tw(dS,3,1)<=av&&30<=R?3:tw(dS,2,1)<=av?2:1;if(ds>1)tdraw(set,dS,cx(tw(dS,ds,1)),Math.floor((R-10*ds)/2),ds,0,9,1);else tdrawF(set,dS,cx(tw(dS,1,1)),Math.max(0,Math.floor((R-28)/2)),1,1)}};
  ledRender(F,vx0.length&&!S.odk?two:front);ledRender(Sd,(s,C,R)=>two(s,C,R,false,true));
 
- ledRender(Rr,(set,C,R)=>{const ln=String(S.line);let s=4;while(s>1&&(tw(ln,s,1)>C-2||7*s>R))s--;tdraw(set,ln,Math.floor((C-tw(ln,s,1))/2),Math.floor((R-7*s)/2),s,2,8,1)});
+ ledRender(Rr,(set,C,R)=>{const ln=String(S.line);let s=4;while(s>1&&(tw(ln,s,1)>C-2||7*s>R))s--;tdraw((x,y)=>set(x,y,2),ln,Math.floor((C-tw(ln,s,1))/2),Math.floor((R-7*s)/2),s,2,8,1)});
 }
 setInterval(()=>{try{signTick()}catch(e){}},1000);addEventListener('resize',()=>{try{signTick()}catch(e){}});
 const TABS=['palubak','panel','interier','simulace','predni','bocni','zadni','oznacovac','mapa'];
