@@ -966,7 +966,7 @@ function arrive(manual){const last=S.idx===S.stops.length-1;
  S.phase='stop';S.arr=Date.now();S.door=true;S.stopReq=false;S.pressAt=0;
  const d=Math.round((Date.now()-plan(S.idx))/60000);if(d>0)log(`${S.stops[S.idx]}: zpoždění ${d} min`);
  if(S.idx===3&&!S.dispSent){S.dispSent=true;setTimeout(()=>incoming('Uzavírka na Palackého, počítejte se zdržením asi 3 min. Potvrďte příjem.'),1500)}
- if(last){S.phase='end';ev('end');log('Konečná '+S.stops[S.idx]);banner('Konečná – načítám další spoj kurzu');setTimeout(()=>{if(S.line&&S.phase==='end')turn()},4000)}
+ if(last){S.phase='end';ev('end');log('Konečná '+S.stops[S.idx]);if(S.view==='main')render();setTimeout(()=>{if(S.line&&S.phase==='end')turn()},4000)}
  else if(S.view==='main')render()}
 function key(k){
  if(k==='del'){S.inp=S.inp.slice(0,-1);S.err=''}
