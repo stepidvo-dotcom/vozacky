@@ -588,18 +588,18 @@ body{background:#0d0f10;color:#e6eaed;display:flex;flex-direction:column}
 
 /* žlutý označovač – vzhled podle fotky */
 .val.yel::before{background:linear-gradient(90deg,#060707,#1e2022)!important}
-.val.yel .vbez{flex-basis:66%!important}
-.val.yel .vscr.ok{background:#3b8be0!important;color:#fff}
-.val.yel .vscr.ok .vh{background:#fff!important;color:#1b3f8a!important}
-.val.yel .vscr.ok .vh span i{background:#2a6fd0!important;color:#fff!important;border-radius:50%!important;display:inline-grid;place-items:center;min-width:1.6em;height:1.6em}
-.val.yel .vscr.ok .vsn{background:#d4e6f8!important;color:#1b3f8a!important}
-.val.yel .vscr.ok .vbody{background:#3b8be0!important;color:#fff!important}
-.val.yel .vscr.ok .vbody>b{color:#fff!important}
-.val.yel .vscr.ok .vbody>small,.val.yel .vscr.ok .vbody p{color:#eaf3ff!important}
-.val.yel .vscr.ok .vbody button{background:#d6ec4c!important;color:#173f8c!important;border:none!important}
-.val.yel .vscr.ok .vbody button span{font-size:.75em;font-weight:600}.val.yel .vscr.ok .vbody{gap:1.4cqw!important}.val.yel .vscr.ok .vbody button{padding:1.4cqw 1cqw!important}
-.val.yel .vscr.ok .vback{background:#3b8be0!important}
-.val.yel .vscr.ok .vback button{background:#2a6fd0!important;color:#fff!important}
+.val .vbez{flex-basis:66%!important}
+.val .vscr.ok{background:#3b8be0!important;color:#fff}
+.val .vscr.ok .vh{background:#fff!important;color:#1b3f8a!important}
+.val .vscr.ok .vh span i{background:#2a6fd0!important;color:#fff!important;border-radius:50%!important;display:inline-grid;place-items:center;min-width:1.6em;height:1.6em}
+.val .vscr.ok .vsn{background:#d4e6f8!important;color:#1b3f8a!important}
+.val .vscr.ok .vbody{background:#3b8be0!important;color:#fff!important}
+.val .vscr.ok .vbody>b{color:#fff!important}
+.val .vscr.ok .vbody>small,.val .vscr.ok .vbody p{color:#eaf3ff!important}
+.val .vscr.ok .vbody button{background:#d6ec4c!important;color:#173f8c!important;border:none!important}
+.val .vscr.ok .vbody button span{font-size:.75em;font-weight:600}.val .vscr.ok .vbody{gap:1.4cqw!important}.val .vscr.ok .vbody button{padding:1.4cqw 1cqw!important}
+.val .vscr.ok .vback{background:#3b8be0!important}
+.val .vscr.ok .vback button{background:#2a6fd0!important;color:#fff!important}
 .vstk{flex:0 0 6%;display:flex;justify-content:center;gap:4%;align-items:center}
 .vstk i{width:26%;height:80%;background:#fff;border-radius:3px;box-shadow:inset 0 0 0 1px #ccc}
 .vstk i{background:linear-gradient(#fff 0 30%,#c9ced3 30% 42%,#fff 42% 70%,#e3e6e9 70%)!important}
@@ -609,7 +609,8 @@ body{background:#0d0f10;color:#e6eaed;display:flex;flex-direction:column}
 .val.yel .vslot.pslot i::before{left:0;border-right:none;border-radius:8px 0 0 8px}.val.yel .vslot.pslot i::after{right:0;border-left:none;border-radius:0 8px 8px 0}
 .val.yel .vslot.pslot{background:#0b0c0d!important;border-radius:6px!important}
 
-.val.yel .vscr.ok,.val.yel .vscr.ok .vbody,.val.yel .vscr.ok .vback{background:#163a63!important}
+.val .vscr.ok,.val .vscr.ok .vbody,.val .vscr.ok .vback{background:#163a63!important}
+.val .vscr{overflow:hidden!important}.val .vscr .vbody{min-height:0;overflow:hidden}
 .vlang{display:flex;gap:1.6cqw;padding:1.2cqw 2.4cqw;background:#fff;justify-content:flex-start}
 .vlang button{font:700 3.6cqw/1 Arial;padding:1cqw 2cqw;border-radius:1cqw;border:.4cqw solid #c9d2da;background:#f1f4f7;color:#1b3f8a}
 .vlang button.on{background:#2a6fd0;color:#fff;border-color:#2a6fd0}
@@ -1425,7 +1426,7 @@ $(P.val).querySelector('.vpad').addEventListener('click',vTap);
 if(P.tap&&$(P.tap))$(P.tap).addEventListener('click',vTap);
  function vPaper(){const el=$(P.scr);audio();if(!el.classList.contains('ok')){vFlash('nosvc',`<div class="vtop">${VPIC}</div><div class="vbar2">Odbavení není možné</div><div class="vbot"><b style="color:#163a63;font-size:5cqw;padding:3cqw">Jízdenku nelze označit</b></div>`,2200);return}
   const n=new Date(),z=ZONE2.includes(S.stops[S.idx])?'II':'I';ding();log(`Papírová jízdenka označena (označovač pro cestující): ${hm(n)}, linka ${S.line}, zóna ${z}`);
-  vFlash('paid',`${vHead()}<div class="vbody paid"><b>JÍZDENKA<br><big>OZNAČENA</big></b><small>${hm(n)} · zóna ${z}</small>${CHK}</div>`,3000);say('Jízdenka označena.')}
+  vFlash('paid',`${vHead()}<div class="vbody paid"><b>JÍZDENKA<br><big>OZNAČENA</big></b><small>${hm(n)} · zóna ${z}</small>${CHK}</div>`,3000)}
  const sl=$(P.val).querySelector('.vslot');if(P.paper&&sl){sl.classList.add('pslot');sl.setAttribute('role','button');sl.setAttribute('tabindex','0');sl.setAttribute('aria-label','Vložit papírovou jízdenku');sl.addEventListener('click',vPaper)}
  return valTick;
 }
