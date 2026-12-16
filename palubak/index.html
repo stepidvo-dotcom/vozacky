@@ -1094,7 +1094,7 @@ Object.assign(XFER,{
 });
 const TROL=['1','2','3','4','5','7','11','13','17','27','30','33'];
 function xDly(k){let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;const r=h%100;return r<52?0:r<72?1:r<84?2:r<92?3:r<97?4:6}
-function xNow(){const n=Date.now();if(!S.tmin||!S.stops||!S.stops.length||S.kind)return n;if(S._xi!==S.idx||S._xs!==S.stops){S._xi=S.idx;S._xs=S.stops;S._xt=n}const p=plan(S.idx);return Math.abs(n-p)>20*60000?p+Math.min(n-S._xt,300000):n}
+function xNow(){return Date.now()}
 const SLA={};function stopLines(name){const nowS=(xNow()-day0())/1000,mk=(isWE()?'E':'W')+Math.floor(nowS/60)+'|'+name;
  if(!SLA[mk]){const act=new Set(),ok=m=>{const d=m*60-nowS;return d>=-300&&d<=7200};
   if(isWE()){xferWE('');for(const t of WEC){const k=t.st.indexOf(name);if(k>=0&&ok(t.tm[k]))act.add(String(t.ln))}}
@@ -1209,12 +1209,12 @@ const TWg=Math.max(55,...BL2.map(cw));BL2.forEach(b=>{if(b._t0==null){let m=1e9;
 let WEC=null;
 function xferWE(stop){if(!WEC){WEC=[];const seen=new Set();for(const v of Object.values(TT.shE))for(const r of v){const k=JSON.stringify(r);if(seen.has(k))continue;seen.add(k);try{const t=tripOf(r);WEC.push({ln:t.line,di:r.c?0:r[1],st:t.stops,tm:t.tmin})}catch(e){}}}
  const now=(xNow()-day0())/1000,best={};
- for(const t of WEC){if(t.ln===String(S.line))continue;const k=t.st.indexOf(stop);if(k<0||k===t.st.length-1)continue;const dep=t.tm[k],dl=xDly(t.ln+'/'+t.di+'/'+dep),s=(dep+dl)*60-now;if(s<=-30||s>3600)continue;const dst=t.st.at(-1),key=t.ln+'|'+dst;(best[key]=best[key]||[]).push({n:t.ln,d:dst,t:TROL.includes(t.ln)?'t':'',pl:platAt(stop,t.ln,t.st[k+1],t.di),dl,s})}
- return xPick(Object.values(best).flatMap(v=>v.sort((a,b)=>a.s-b.s).filter((r,i,a)=>!i||r.s!==a[i-1].s).slice(0,2).map((r,i)=>(r.k=i,r))),6)}
+ for(const t of WEC){if(t.ln===String(S.line))continue;const k=t.st.indexOf(stop);if(k<0||k===t.st.length-1)continue;const dep=t.tm[k],dl=0,s=(dep+dl)*60-now;if(s<=-30||s>3600)continue;const dst=t.st.at(-1),key=t.ln+'|'+dst;(best[key]=best[key]||[]).push({n:t.ln,d:dst,t:TROL.includes(t.ln)?'t':'',pl:platAt(stop,t.ln,t.st[k+1],t.di),dl,s})}
+ return xPick(Object.values(best).flatMap(v=>v.sort((a,b)=>a.s-b.s).filter((r,i,a)=>!i||r.s!==a[i-1].s).map((r,i)=>(r.k=i,r))),6)}
 function xferAll(stop){if(isWE())return xferWE(stop);const si=TT.names.indexOf(stop);if(si<0)return[];const now=(xNow()-day0())/1000,best={};
- for(const[ln,dirs]of Object.entries(TT.lines)){if(ln===String(S.line))continue;dirs.forEach((D,di)=>{const k=D.st.indexOf(si);if(k<0)return;for(const t of D.tr){const o=TT.pats[t[0]][k];if(o<0)continue;const dep=t[1]+o,dl=xDly(ln+'/'+di+'/'+dep),s=(dep+dl)*60-now;if(s<=-30||s>3600)continue;let last=-1;TT.pats[t[0]].forEach((x,q)=>{if(x>=0)last=q});if(last===k)continue;const dst=TT.names[D.st[last]],key=ln+'|'+dst;(best[key]=best[key]||[]).push({n:ln,d:dst,t:TROL.includes(ln)?'t':'',pl:platAt(stop,ln,TT.names[D.st[k+1]],di),dl,s})}})}
- return xPick(Object.values(best).flatMap(v=>v.sort((a,b)=>a.s-b.s).filter((r,i,a)=>!i||r.s!==a[i-1].s).slice(0,2).map((r,i)=>(r.k=i,r))),6)}
-function xPick(a,n){const b=a.slice().sort((x,y)=>x.s-y.s),seen=new Set(),t0=[],t1=[],t2=[];for(const r of b){if(r.k)t2.push(r);else if(!seen.has(r.n)){seen.add(r.n);t0.push(r)}else t1.push(r)}return t0.concat(t1,t2).slice(0,n).sort((x,y)=>x.s-y.s)}
+ for(const[ln,dirs]of Object.entries(TT.lines)){if(ln===String(S.line))continue;dirs.forEach((D,di)=>{const k=D.st.indexOf(si);if(k<0)return;for(const t of D.tr){const o=TT.pats[t[0]][k];if(o<0)continue;const dep=t[1]+o,dl=0,s=(dep+dl)*60-now;if(s<=-30||s>3600)continue;let last=-1;TT.pats[t[0]].forEach((x,q)=>{if(x>=0)last=q});if(last===k)continue;const dst=TT.names[D.st[last]],key=ln+'|'+dst;(best[key]=best[key]||[]).push({n:ln,d:dst,t:TROL.includes(ln)?'t':'',pl:platAt(stop,ln,TT.names[D.st[k+1]],di),dl,s})}})}
+ return xPick(Object.values(best).flatMap(v=>v.sort((a,b)=>a.s-b.s).filter((r,i,a)=>!i||r.s!==a[i-1].s).map((r,i)=>(r.k=i,r))),6)}
+function xPick(a,n){return a.slice().sort((x,y)=>x.s-y.s).slice(0,n)}
 const xMin=s=>s<=30?'&lt;1 min':Math.max(1,Math.round(s/60))+' min';
 function lcdRender(el,noX){
  if(!el)return;const now=new Date(),tm=`<div class="ltime">${['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'][now.getDay()]}<br>${now.getDate()}.${now.getMonth()+1}.${now.getFullYear()}<b>${hm(now)}</b><img class="plogo dplimg" src="${DPLG}" alt="DPMP"></div>`;
