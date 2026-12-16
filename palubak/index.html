@@ -1347,7 +1347,7 @@ const yMapF=gy=>gy<2?[gy*2,2]:gy<=8?[5+(gy-2)*3,3]:[26+(gy-9)*2,2];
 function tdrawF(set,t,x,y0,sx,bd){const e=bd?1:0;[...t].forEach(ch=>{const g=glyph(ch);if(!g.k)g.k=new Set(g.p.map(q=>q[0]+','+q[1]));g.p.forEach(([gx,gy])=>{const[yy,h]=yMapF(gy);const ext=e&&!(sx===1&&g.k.has((gx+2)+','+gy))?1:0;for(let a=0;a<sx+ext;a++)for(let b=0;b<h;b++)set(x+gx*sx+a,y0+yy+b)});x+=g.w*sx+e+sx})}
 const SNAMES={'Škola Svítání':['Škola Svítání','účelový spoj'],'Lázně Bohdaneč,točna':['Lázně Bohdaneč'],'Lázně Bohdaneč,U Mlýnů':['Lázně Bohdaneč','U Mlýnů'],'Rybitví,Stavební škola':['Rybitví','Stavební škola']};
 const SIDEN={'Lázně Bohdaneč,U Mlýnů':'L.Bohdaneč, U Mlýnů'};
-const SNAME=n=>SNAMES[n]||[n];
+const SNAME=n=>{if(SNAMES[n])return SNAMES[n];const w=String(n||'').split(/[ ,]+/).filter(Boolean).length,i=String(n||'').indexOf(',');return w>2&&i>0&&!/^Černá u Bohdanče/.test(n)?[n.slice(0,i).trim(),n.slice(i+1).split(',').map(x=>x.trim()).join(', ')]:[n]};
 function signDestName(){return dispDest()}
 function tdrawM(set,t,x,y0,sx,bd,map){const e=bd?1:0;[...t].forEach(ch=>{const g=glyph(ch);if(!g.k)g.k=new Set(g.p.map(q=>q[0]+','+q[1]));g.p.forEach(([gx,gy])=>{const[yy,h]=map(gy);const ext=e&&!(sx===1&&g.k.has((gx+2)+','+gy))?1:0;for(let a=0;a<sx+ext;a++)for(let b=0;b<h;b++)set(x+gx*sx+a,y0+yy+b)});x+=g.w*sx+e+sx})}
 const yMap2=gy=>gy<2?[gy,1]:gy<=8?[3+(gy-2)*2,2]:[17+(gy-9),1],yMap1=gy=>[gy,1];
@@ -1374,7 +1374,7 @@ function signTick(){
   ledRender(F,big);ledRender(Sd,big);ledRender(Rr,(set,C,R)=>{const LR=DPLED16,x0=Math.floor((C-LR[0].length)/2),y0=Math.floor((R-LR.length)/2);LR.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==='#')set(x0+x,y0+y)})});return}
  const shown=S&&S.line&&(S.phase!=='wait'||S.armed);
  if(!shown){[F,Sd,Rr].forEach(c=>ledRender(c,()=>{}));return}
- const st=S.stops,SD=signDestName(),sn=SNAME(SD),dest=sn[0].toUpperCase(),vx0=[...odkX(st),...viaX(st)],vv=vx0,vs=[...new Set([...vx0,...sideRoute(st).filter(x=>!vx0.includes(x))])],k=Math.floor(Date.now()/3000),vS=S.odk?'Jede odklonem':vs.length?vs[k%vs.length]:'',v=S.odk?'Jede odklonem':vv.length?vv[k%vv.length]:'',dS=(SIDEN[SD]||sn[0]).toUpperCase();
+ const st=S.stops,SD=signDestName(),sn=SNAME(SD),dest=sn[0].toUpperCase(),vx0=[...odkX(st),...viaX(st)],vv=vx0,vs=[...new Set([...vx0,...sideRoute(st).filter(x=>!vx0.includes(x))])],k=Math.floor(Date.now()/3000),vS=S.odk?'Jede odklonem':vs.length?vs[k%vs.length]:'',v=S.odk?'Jede odklonem':vv.length?vv[k%vv.length]:'',dS=(SIDEN[SD]||(SNAMES[SD]?sn[0]:SD)).toUpperCase();
  const two=(set,C,R,noVia,side)=>{const v2=noVia?'':side?vS:v;const isO=!!v2&&(S.odk||odkX(st).includes(v2));const ln=String(S.line),ns=tw(ln,3,1)+6<=C*.25?3:2,nw=tw(ln,ns,1);
   tdraw((x,y)=>set(x,y,2),ln,2+Math.max(0,Math.floor((C*.2-nw)/2)),Math.floor((R-7*ns)/2),ns,2,8,1);
   const x0=Math.max(Math.round(C*.2),nw+6),av=C-x0-2,cx=t=>x0+Math.max(0,Math.floor((av-t)/2));
