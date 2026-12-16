@@ -1345,7 +1345,7 @@ function ledRender(cv,fill){
 /* velké písmo pro přední panel: diakritika 2 řádky, tělo písmene 3× */
 const yMapF=gy=>gy<2?[gy*2,2]:gy<=8?[5+(gy-2)*3,3]:[26+(gy-9)*2,2];
 function tdrawF(set,t,x,y0,sx,bd){const e=bd?1:0;[...t].forEach(ch=>{const g=glyph(ch);if(!g.k)g.k=new Set(g.p.map(q=>q[0]+','+q[1]));g.p.forEach(([gx,gy])=>{const[yy,h]=yMapF(gy);const ext=e&&!(sx===1&&g.k.has((gx+2)+','+gy))?1:0;for(let a=0;a<sx+ext;a++)for(let b=0;b<h;b++)set(x+gx*sx+a,y0+yy+b)});x+=g.w*sx+e+sx})}
-const SNAMES={'Škola Svítání':['Škola Svítání','účelový spoj'],'Lázně Bohdaneč,točna':['Lázně Bohdaneč'],'Lázně Bohdaneč,U Mlýnů':['Lázně Bohdaneč','U Mlýnů'],'Rybitví,Stavební škola':['Rybitví','Stavební škola']};
+const SNAMES={'Škola Svítání':['Škola Svítání','účelový spoj'],'Lázně Bohdaneč,točna':['Lázně Bohdaneč'],'Lázně Bohdaneč,U Mlýnů':['Lázně Bohdaneč','U Mlýnů'],'Rybitví,Stavební škola':['Rybitví','Stavební škola'],'Černá u Bohdanče,sever':['Černá u Bohdanče']};
 const SIDEN={'Lázně Bohdaneč,U Mlýnů':'L.Bohdaneč, U Mlýnů'};
 const SNAME=n=>{if(SNAMES[n])return SNAMES[n];const w=String(n||'').split(/[ ,]+/).filter(Boolean).length,i=String(n||'').indexOf(',');return w>2&&i>0&&!/^Černá u Bohdanče/.test(n)?[n.slice(0,i).trim(),n.slice(i+1).split(',').map(x=>x.trim()).join(', ')]:[n]};
 function signDestName(){return dispDest()}
