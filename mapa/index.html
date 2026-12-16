@@ -1554,7 +1554,7 @@ function showInfo(){const v=VEH.find(x=>x.id===sel);if(!v){info.hidden=true;retu
 const hhm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const cen=p=>{const W=stage.clientWidth,H=stage.clientHeight,m=W<600;TX=W/2+(m?0:Math.min(200,W/4))-p[0]*K;TY=(m?H*.28:H/2)-p[1]*K};
 function openStop(n,center){sel=null;selSt=n;delete info.dataset.sc;if(center){const p=MP(n);if(p){K=Math.max(K,3);cen(p)}}showStop();draw()}
-function deps(n){const t=(Date.now()-day0())/60000,L=isWE()?weList():wdList(),DL={},VB={};for(const v of VEH){const k=v.tid||v.id;if(k){DL[k]=v.dl||0;VB[k]=v.id}}const out=[];
+function deps(n){const t=(Date.now()-day0())/60000,L=isWE()?weList():wdList(),DL={},VB={};for(const v of VEH){if(v.me)continue;const k=v.tid||v.id;if(k){DL[k]=v.dl||0;VB[k]=v.id}}const out=[];
  for(const v of L){const k=v.names.indexOf(n);if(k<0||k===v.names.length-1)continue;const known=v.id in DL,dl=known?Math.max(0,DL[v.id]):xDly(v.ln+'/'+v.di+'/'+v.tm[0]);let d=v.tm[k]+dl-t;d=((d%1440)+1440+720)%1440-720;if(d<-0.5||d>90)continue;out.push({ln:v.ln,t:v.t,dst:v.names[v.names.length-1],pl:v.tm[k],dl,d,vid:VB[v.id]||null,kz:v.kz,st:typeof platAt==='function'&&typeof platCount==='function'&&platCount(n)>1?platAt(n,v.ln,v.names[k+1],v.di):0})}
  return out.sort((a,b)=>a.d-b.d).slice(0,16)}
 function showStop(){const n=selSt;if(!n){info.hidden=true;return}const D=deps(n),now=new Date(),z=typeof ZONE2!=='undefined'&&ZONE2.includes(n)?2:1;
